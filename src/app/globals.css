@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+/*
+  Brand tokens: single source of truth for color/type/space/radius.
+  Change a value here and it propagates everywhere (Tailwind utilities,
+  the Logo component, and any raw var() usage) without touching component code.
+
+  Values marked "(ref)" were measured from the reference design's compiled CSS
+  and are kept identical on purpose. The neutrals, radii and button metrics
+  already matched before this redesign; the accents and spacing scale did not.
+*/
+:root {
+  /* Brand color (sampled from the client's approved logo mark) */
+  --color-brand: #2658a8;
+  --color-brand-dark: #1c4483;
+  --color-brand-light: #eaf1fb;
+
+  /* Ink / neutrals: #03010d (ref) */
+  --color-ink: #03010d;
+  /* A real grey for captions and meta. The reference design has no muted text
+     token at all; it de-emphasizes with size and weight only. We carry more
+     long-form copy than it does, so one muted step earns its place; everything
+     above caption size stays solid ink rather than an opacity ramp, which is
+     what made the previous build look washed out. */
+  --color-ink-muted: #5a5862;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8f8f8; /* (ref) */
+  --color-border: #e5e5e6; /* (ref) */
+
+  /*
+    Accent families. Background-only, never text and never icons, so brand blue
+    stays the single colour that carries meaning. Sky is our blue-tinted
+    substitute for the reference design's lilac; the other three are carried
+    across unchanged because they already read as warm neutrals against blue.
+  */
+  --color-accent-sky: #eaf1fb;
+  --color-accent-mint: #e8fcf7; /* (ref) */
+  --color-accent-peach: #ffeeea; /* (ref) */
+  --color-accent-cream: #fffbeb; /* (ref) */
+
+  /* Saturated pops: reserved for the two hero stat widgets, as in the ref. */
+  --color-pop-coral: #ff9f87; /* (ref) */
+  --color-pop-mint: #7ceed0; /* (ref) */
+
+  /*
+    Form validation. The accents above are background-only and the pops are
+    spoken for, so neither could carry an error message; this is the one colour
+    on the site besides brand blue that is allowed to be text. #b3261e is ~6.4:1
+    on white, comfortably clear of the 4.5:1 minimum.
+  */
+  --color-danger: #b3261e;
+  --color-danger-bg: #fdf3f2;
+
+  /* Radii (ref: 16 card / 30 pill / 8 chip / 100 avatar) */
+  --radius-pill: 30px;
+  --radius-card: 16px;
+  --radius-card-sm: 8px;
+  --radius-tag: 8px;
+  --radius-round: 100px;
+
+  /*
+    Cabinet Grotesk (display) carries headings, nav, buttons and short UI
+    labels. Inter (text) carries the long-form reading sections: the
+    problem narrative and Meet Lisa copy, where a display grotesk hurts
+    comfort at paragraph length and line count.
+  */
+  --font-heading: var(--font-cabinet-grotesk), "Cabinet Grotesk Placeholder", sans-serif;
+  --font-body: var(--font-cabinet-grotesk), "Cabinet Grotesk Placeholder", sans-serif;
+  --font-reading: var(--font-inter), sans-serif;
+
+  /*
+    Motion. The reference design animates entirely on one spring
+    (stiffness 300 / damping 60 / mass 1 ≈ 0.45s, critically damped). The
+    easing below is the CSS approximation of that curve, used for hover and
+    height transitions where a spring would be overkill.
+  */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 200ms;
+  --dur-base: 300ms;
+}
+
+@theme inline {
+  /* Matches the source design's real nav/layout breakpoint (not Tailwind's default lg) */
+  --breakpoint-tab: 810px;
+  /* Matches the source design's type-scale breakpoint (H1/H2/H3 step here, not at 1440) */
+  --breakpoint-desk: 1200px;
+  /* Matches the source design's true desktop breakpoint. Image Box row/column
+     collapse and the floating hero badges both key off this, not --breakpoint-desk */
+  --breakpoint-wide: 1440px;
+
+  --color-brand: var(--color-brand);
+  --color-brand-dark: var(--color-brand-dark);
+  --color-brand-light: var(--color-brand-light);
+  --color-ink: var(--color-ink);
+  --color-ink-muted: var(--color-ink-muted);
+  --color-surface: var(--color-surface);
+  --color-surface-alt: var(--color-surface-alt);
+  --color-border: var(--color-border);
+
+  --color-accent-sky: var(--color-accent-sky);
+  --color-accent-mint: var(--color-accent-mint);
+  --color-accent-peach: var(--color-accent-peach);
+  --color-accent-cream: var(--color-accent-cream);
+  --color-pop-coral: var(--color-pop-coral);
+  --color-pop-mint: var(--color-pop-mint);
+  --color-danger: var(--color-danger);
+  --color-danger-bg: var(--color-danger-bg);
+
+  --radius-pill: var(--radius-pill);
+  --radius-card: var(--radius-card);
+  --radius-card-sm: var(--radius-card-sm);
+  --radius-tag: var(--radius-tag);
+  --radius-round: var(--radius-round);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-reading: var(--font-reading);
+
+  --ease-out: var(--ease-out);
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+}
+
+/* Slow vertical drift for the floating hero/CTA tiles. */
+@keyframes tile-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Hide the scrollbar on scroll-snap carousel tracks without losing scrollability. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+  One global escape hatch for users who ask for less motion. Covers the CSS
+  animations and transitions above only — it cannot touch motion/react, which
+  animates via inline transforms rather than CSS. Components that would otherwise
+  reflow or scrub under reduced motion call `useReducedMotionSafe()` from
+  src/lib/motion.ts and render the still version instead.
+*/
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
