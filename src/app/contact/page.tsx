@@ -25,21 +25,21 @@ export default function Contact() {
   return (
     <>
       <ContactHero />
-      <BeforeYouWrite />
 
       <section className="py-6 tab:py-10 desk:py-14">
         <Container>
           <div className="relative flex flex-col gap-12 desk:flex-row desk:items-start desk:gap-[70px]">
-            <div className="desk:w-[58%]">
-              <EnquiryForm />
-            </div>
             <div className="desk:sticky desk:top-28 desk:w-[42%]">
               <ContactRail />
+            </div>
+            <div className="desk:w-[58%]">
+              <EnquiryForm />
             </div>
           </div>
         </Container>
       </section>
 
+      <BeforeYouWrite />
       <ContactFaqs />
     </>
   );

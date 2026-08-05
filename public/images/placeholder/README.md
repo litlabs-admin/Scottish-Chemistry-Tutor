@@ -9,7 +9,7 @@ breach the template's asset licence. They are here only so the layout can be
 reviewed with real images in place.
 
 Nothing outside this folder is a placeholder. `../lisa-headshot.jpg` is the
-client's own photograph and stays.
+client's own photograph and stays, as does `../pupils/`.
 
 ## What each file does, and what should replace it
 
@@ -18,7 +18,9 @@ client's own photograph and stays.
 | `hero-left.jpg` | `sections/Hero.tsx`, large mosaic image, left | A real 1:1 online lesson scene, landscape, ~1600px wide |
 | `hero-right.jpg` | `sections/Hero.tsx`, mosaic image, right (≥1440px only) | A pupil studying, portrait orientation, ~900px wide |
 | `badge-1..4.png` | `ui/FloatingTile.tsx` via `Hero.tsx` and `CTA.tsx` | Cut-out figures on **transparent** backgrounds, ≥600px on the long edge. Current files are only ~300px and will soften if the tiles grow. |
-| `avatar-1..4.jpg` | `sections/Hero.tsx`, avatar stack on the coral stat card | Square headshots, ≥256px. Could become real (consented) pupil photos, or be dropped in favour of a star rating. |
+
+The old `avatar-1..4.jpg` have been removed. The hero avatar stack now uses
+client-supplied photography in `../pupils/` — see the README there.
 
 ## Where to change them
 

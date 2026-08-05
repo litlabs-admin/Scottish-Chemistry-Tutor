@@ -2,7 +2,8 @@
 
 import { motion } from "motion/react";
 import Container from "@/components/ui/Container";
-import SectionHeading, { Highlight, Eyebrow } from "@/components/ui/SectionHeading";
+import SectionHeading, { Eyebrow } from "@/components/ui/SectionHeading";
+import WordScrollReveal from "@/components/ui/WordScrollReveal";
 import { reveal } from "@/lib/motion";
 import { aboutPage } from "@/lib/content";
 
@@ -22,29 +23,44 @@ export default function AboutStory() {
   return (
     <section className="bg-[var(--color-surface-alt)] py-16 tab:py-20 desk:py-[110px]">
       <Container>
-        <motion.div {...reveal()} className="mx-auto flex max-w-[620px] flex-col gap-5">
-          <Eyebrow>{story.eyebrow}</Eyebrow>
-          <SectionHeading size="md">
-            Why <Highlight>chemistry only</Highlight>.
+        <div className="mx-auto flex max-w-[620px] flex-col items-center gap-5 text-center">
+          <motion.div {...reveal()}>
+            <Eyebrow>{story.eyebrow}</Eyebrow>
+          </motion.div>
+
+          {/* Deliberately not wrapped in `reveal()`. The wipe is this heading's
+              entrance, and a y:30 transform on an ancestor would shift the rect
+              `useScroll` measures against. */}
+          <SectionHeading size="md" align="center">
+            <WordScrollReveal text={story.heading} highlight={story.highlight} />
           </SectionHeading>
 
-          <div className="mt-2 flex flex-col gap-5 font-[family-name:var(--font-reading)] text-[17px] leading-[1.75] font-normal text-[var(--color-ink-muted)] tab:text-[18px]">
-            <p>{first}</p>
-            <p>{second}</p>
-          </div>
-        </motion.div>
+          <motion.p
+            {...reveal(0.1)}
+            className="font-[family-name:var(--font-reading)] text-[17px] leading-[1.75] font-normal text-[var(--color-ink-muted)] tab:text-[18px]"
+          >
+            {first}
+          </motion.p>
+
+          <motion.p
+            {...reveal(0.15)}
+            className="font-[family-name:var(--font-reading)] text-[17px] leading-[1.75] font-normal text-[var(--color-ink-muted)] tab:text-[18px]"
+          >
+            {second}
+          </motion.p>
+        </div>
 
         <motion.blockquote
           {...reveal(0.1)}
           aria-hidden="true"
-          className="mx-auto my-10 max-w-[680px] border-l-2 border-[var(--color-brand)] pl-6 font-heading text-[24px] leading-[1.3] font-bold text-balance text-[var(--color-brand)] tab:my-12 tab:pl-8 tab:text-[32px]"
+          className="mx-auto my-10 max-w-[680px] text-center font-heading text-[24px] leading-[1.3] font-bold text-balance text-[var(--color-brand)] tab:my-12 tab:text-[32px]"
         >
           &ldquo;{story.pullQuote}&rdquo;
         </motion.blockquote>
 
         <motion.div
           {...reveal(0.1)}
-          className="mx-auto max-w-[620px] font-[family-name:var(--font-reading)] text-[17px] leading-[1.75] font-normal text-[var(--color-ink-muted)] tab:text-[18px]"
+          className="mx-auto max-w-[620px] text-center font-[family-name:var(--font-reading)] text-[17px] leading-[1.75] font-normal text-[var(--color-ink-muted)] tab:text-[18px]"
         >
           <p>{third}</p>
         </motion.div>

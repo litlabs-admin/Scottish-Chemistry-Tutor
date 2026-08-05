@@ -10,12 +10,16 @@ import { tutoringPage } from "@/lib/content";
 /**
  * A tight two-column checklist between two reading sections — doc §2.3 wants
  * this deliberately compact, a scan section rather than another wall of prose.
+ *
+ * The `border-b` is structural, not decoration: brand-light `ProjectSupport`
+ * follows this grey band, and #f8f8f8 against #eaf1fb is too small a step to
+ * register as a boundary on its own.
  */
 export default function WhatWeWorkOn() {
   const { focus } = tutoringPage;
 
   return (
-    <section className="bg-[var(--color-surface-alt)] py-14 tab:py-16 desk:py-20">
+    <section className="border-b border-[var(--color-border)] bg-[var(--color-surface-alt)] py-14 tab:py-16 desk:py-20">
       <Container>
         <motion.div {...reveal()} className="mb-8 flex max-w-[620px] flex-col gap-4 tab:mb-10">
           <Eyebrow>What we work on</Eyebrow>

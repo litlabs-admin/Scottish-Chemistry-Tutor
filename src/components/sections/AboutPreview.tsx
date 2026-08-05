@@ -37,11 +37,14 @@ export default function AboutPreview() {
               />
             </div>
 
-            <div className="absolute bottom-4 left-4 max-w-[240px] rounded-[var(--radius-card)] bg-white p-5 tab:bottom-7 tab:left-7 tab:p-6">
-              <p className="font-heading text-[24px] font-bold leading-[1.1] text-[var(--color-brand)]">
+            <div className="absolute bottom-4 left-1/2 w-[200px] -translate-x-1/2 rounded-[var(--radius-card)] bg-white p-4 text-center tab:bottom-6">
+              <p className="font-heading text-[16px] font-bold italic leading-[1.15] text-[var(--color-ink)]">
+                {aboutPreview.credential.name}
+              </p>
+              <p className="mt-2 border-t border-[var(--color-border)] pt-2 font-heading text-[11px] font-bold leading-[1.15] text-[var(--color-brand)]">
                 {aboutPreview.credential.headline}
               </p>
-              <p className="mt-2 font-body text-[14px] font-medium text-[var(--color-ink-muted)]">
+              <p className="mt-0.5 font-body text-[10.5px] font-medium text-[var(--color-ink-muted)]">
                 {aboutPreview.credential.caption}
               </p>
             </div>

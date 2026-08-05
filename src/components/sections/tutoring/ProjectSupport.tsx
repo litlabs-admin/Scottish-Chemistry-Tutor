@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { ShieldCheck } from "lucide-react";
+import { Check, ShieldCheck } from "lucide-react";
 import Container from "@/components/ui/Container";
 import Button from "@/components/ui/Button";
 import SectionHeading, { Highlight, Eyebrow } from "@/components/ui/SectionHeading";
@@ -25,7 +25,7 @@ export default function ProjectSupport() {
     >
       <Container>
         <motion.div {...reveal()} className="mx-auto flex max-w-[720px] flex-col gap-4">
-          <Eyebrow>{ps.eyebrow}</Eyebrow>
+          <Eyebrow className="mx-auto">{ps.eyebrow}</Eyebrow>
           <SectionHeading size="md">
             Advanced Higher project <Highlight>support</Highlight>.
           </SectionHeading>
@@ -45,13 +45,18 @@ export default function ProjectSupport() {
             <h3 className="font-heading text-[18px] font-bold leading-[1.25] text-[var(--color-ink)]">
               {ps.includesHeading}
             </h3>
-            <ul className="flex flex-col gap-2.5">
+            <ul className="flex flex-col gap-3">
               {ps.includes.map((item) => (
-                <li
-                  key={item}
-                  className="border-l-2 border-[var(--color-brand)]/30 pl-3.5 font-body text-[15px] leading-[1.5] font-medium text-[var(--color-ink)]"
-                >
-                  {item}
+                <li key={item} className="flex items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white"
+                  >
+                    <Check className="h-3.5 w-3.5 text-[var(--color-brand)]" strokeWidth={3} />
+                  </span>
+                  <span className="font-body text-[15px] leading-[1.5] font-medium text-[var(--color-ink)]">
+                    {item}
+                  </span>
                 </li>
               ))}
             </ul>

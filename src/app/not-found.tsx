@@ -14,7 +14,7 @@ export default function NotFound() {
           </p>
 
           <h1 className="font-heading text-[32px] font-bold leading-[1.12] tracking-tight text-balance text-[var(--color-ink)] tab:text-[44px]">
-            That page doesn&rsquo;t exist &mdash; but the <Highlight>chemistry</Highlight> still
+            That page doesn&rsquo;t exist, but the <Highlight>chemistry</Highlight> still
             does.
           </h1>
 

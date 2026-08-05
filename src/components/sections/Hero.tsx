@@ -21,7 +21,12 @@ const TILES = [
   { src: "/images/placeholder/badge-4.png", bg: "var(--color-accent-cream)", rotate: -8, className: "right-[4%] top-[68%]", delay: 0.7 },
 ];
 
-const AVATARS = [1, 2, 3, 4].map((n) => `/images/placeholder/avatar-${n}.jpg`);
+/**
+ * Client-supplied pupil imagery, not placeholder stock. Ordered so the two
+ * photos sharing a red check shirt sit at opposite ends — adjacent, the
+ * repeated shirt is the first thing the eye catches and gives away the shoot.
+ */
+const AVATARS = [1, 2, 3, 4].map((n) => `/images/pupils/pupil-${n}.jpg`);
 
 export default function Hero() {
   return (

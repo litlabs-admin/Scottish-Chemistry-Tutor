@@ -203,7 +203,7 @@ export default function EnquiryForm() {
           id="field-helpWith"
           name="helpWith"
           label={FIELD_LABELS.helpWith}
-          hint="Topics, areas of difficulty, upcoming assessments or goals — as much or as little as you like."
+          hint="Topics, areas of difficulty, upcoming assessments or goals. As much or as little as you like."
           optional
           defaultValue={serverValues?.helpWith}
           error={errorFor("helpWith")}
@@ -239,7 +239,7 @@ export default function EnquiryForm() {
           id="field-anythingElse"
           name="anythingElse"
           label={FIELD_LABELS.anythingElse}
-          hint="Learning needs, confidence issues, previous exam results, project deadlines — anything that would help me understand the pupil."
+          hint="Learning needs, confidence issues, previous exam results, project deadlines. Anything that would help me understand the pupil."
           optional
           defaultValue={serverValues?.anythingElse}
           error={errorFor("anythingElse")}

@@ -16,16 +16,23 @@ import { aboutPage } from "@/lib/content";
  * blue. It's a real token and literally "a light tint" as the doc asks, where
  * `/15` would invent a value outside the system. It's `aria-hidden` — the <h3>
  * carries the meaning and the number is pure wayfinding.
+ *
+ * White, not tinted. It sits between a grey Story and a grey Testimonials, and
+ * the white `Credentials` band that used to break that run has been folded into
+ * the hero. The hairline dividers between principles also read cleaner on white.
  */
 export default function Approach() {
   const { approach } = aboutPage;
 
   return (
-    <section className="bg-[var(--color-surface-alt)] py-16 tab:py-20 desk:py-[110px]">
+    <section className="py-16 tab:py-20 desk:py-[110px]">
       <Container>
-        <motion.div {...reveal()} className="mb-10 flex max-w-[620px] flex-col gap-4 tab:mb-14">
+        <motion.div
+          {...reveal()}
+          className="mx-auto mb-10 flex max-w-[620px] flex-col items-center gap-4 text-center tab:mb-14"
+        >
           <Eyebrow>{approach.eyebrow}</Eyebrow>
-          <SectionHeading size="md">
+          <SectionHeading size="md" align="center">
             How <Highlight>I teach</Highlight>.
           </SectionHeading>
           <p className="font-body text-[17px] leading-[1.55] font-medium text-[var(--color-ink-muted)] tab:text-[18px]">

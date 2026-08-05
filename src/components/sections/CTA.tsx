@@ -10,14 +10,16 @@ import { business, cta } from "@/lib/content";
 /**
  * The closing panel, and each page's one saturated surface.
  *
- * On the homepage the floating tiles from the hero return here deliberately:
- * the motif bracketing the page is what makes it read as one designed thing
- * rather than a stack of sections.
+ * The floating tiles from the homepage hero return here deliberately: the motif
+ * bracketing the page is what makes it read as one designed thing rather than a
+ * stack of sections. Every page that carries a CTA now shows them, so the
+ * closing band is identical site-wide.
  *
  * ⚠️ Those tiles use images from /images/placeholder/, which are stock from the
  * reference template and are licence-infringing (see the README in that folder).
- * Every other page passes `showTiles={false}` so no new page adds a dependency
- * on them. When real assets land, that flag can go.
+ * That dependency is now site-wide rather than homepage-only, so replacing
+ * badge-1..4.png is a launch blocker for every page, not just `/`. Pass
+ * `showTiles={false}` to opt a page out.
  */
 const TILES = [
   { src: "/images/placeholder/badge-2.png", bg: "var(--color-accent-cream)", rotate: -12, className: "left-[3%] top-[14%]", delay: 0 },

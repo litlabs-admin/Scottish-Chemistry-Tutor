@@ -8,9 +8,10 @@ import { Plus } from "lucide-react";
  * The click accordion, lifted out of `FAQ.tsx` so the homepage FAQ and the
  * Contact page's quick answers share one implementation.
  *
- * `md` is the homepage treatment: filled panels, large questions. `sm` is for
- * the Contact page, where four tinted blocks beside the enquiry form would
- * compete with it for attention — hairline rows recede instead.
+ * `md` is the default treatment: filled panels, large questions — used on the
+ * homepage, Chemistry Tutoring, and Contact pages so the FAQ accordion reads
+ * consistently across the site. `sm` (hairline rows, no fill) is available
+ * for tighter contexts but currently unused.
  *
  * Panel ids come from `useId()`, not an index. `faq-panel-${i}` was unique only
  * because there was exactly one accordion on the site; a second one would have

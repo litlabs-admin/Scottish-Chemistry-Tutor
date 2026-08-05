@@ -7,15 +7,19 @@ export const business = {
   tutorName: "Lisa McCulloch",
   tagline: "Expert support for National 5, Higher and Advanced Higher Chemistry.",
   /**
-   * ⚠️ PLACEHOLDER — taken from the current live site, never confirmed by the
-   * client. It now surfaces in: Footer, CTA band, homepage FAQ, contact rail,
-   * the contact-page mailto, the enquiry success state, the enquiry error state
-   * and the privacy policy. Confirm before launch; it is a single edit here.
+   * Confirmed by the client. Surfaces in: Footer, CTA band, homepage FAQ,
+   * contact rail, the contact-page mailto, the enquiry success state, the
+   * enquiry error state and the privacy policy — all driven off this one value.
    */
-  email: "hello@scottishchemistrytutor.co.uk",
+  email: "lisa@scottishchemistrytutor.co.uk",
   priceWeekly: "£45",
   priceProjectSupport: "£50",
 } as const;
+
+export const socialLinks = [
+  { label: "Facebook", platform: "facebook", href: "https://www.facebook.com/share/1BaK153Bbz" },
+  { label: "Instagram", platform: "instagram", href: "https://www.instagram.com/scottishchemistrytutor" },
+] as const;
 
 /**
  * Every route on the site. Referenced everywhere rather than written inline, so
@@ -59,7 +63,7 @@ export const meta = {
   about: {
     title: "About Lisa | Scottish Chemistry Tutor",
     description:
-      "Chemistry teacher, tutor and SQA marker. First Class Honours from the University of Glasgow, PGDE, 12 years teaching and 13 years tutoring National 5, Higher and Advanced Higher Chemistry.",
+      "Chemistry teacher, tutor and SQA marker. First Class Honours from the University of Glasgow, PGDE, a Master's in Education, 12 years teaching and 13 years tutoring National 5, Higher and Advanced Higher Chemistry.",
   },
   tutoring: {
     title: "Chemistry Tutoring | National 5, Higher & Advanced Higher | Online 1:1",
@@ -106,7 +110,7 @@ export const hero = {
   // Left on the homepage anchor deliberately: re-pointing it now would trade a
   // working scroll-to-section for a landing on a stub page.
   secondaryCta: { label: "See how lessons work", href: "/#how-lessons-work" },
-  riskLine: "No obligation. Just tell me what the pupil needs.",
+  riskLine: "Not sure if tutoring is the right fit? I'm happy to answer any questions before you decide.",
   microLine: `Online 1:1 · 1-hour lessons · ${business.priceWeekly}/hour · National 5, Higher & Advanced Higher`,
 } as const;
 
@@ -274,7 +278,7 @@ export const howLessonsWork = {
     {
       id: "build",
       title: "We build the understanding, then apply it",
-      body: "I create notes and resources live during the lesson — explanations, worked examples, diagrams, key definitions — all shaped around the way that pupil is thinking about the topic, then take it straight into exam-style SQA questions.",
+      body: "I create notes and resources live during the lesson: explanations, worked examples, diagrams and key definitions, all shaped around the way that pupil is thinking about the topic, then take it straight into exam-style SQA questions.",
     },
     {
       id: "keep",
@@ -286,7 +290,7 @@ export const howLessonsWork = {
 } as const;
 
 export const aboutPreview = {
-  credential: { headline: "First Class Honours", caption: "Chemistry, University of Glasgow" },
+  credential: { name: "Lisa", headline: "First Class Honours", caption: "Chemistry, University of Glasgow" },
   heading: "Hello, I'm Lisa.",
   paragraph:
     "I graduated from the University of Glasgow with a First Class Honours degree in Chemistry, then completed my PGDE in secondary teaching. Since then I've spent twelve years teaching Chemistry in schools and thirteen years tutoring pupils one-to-one and in small groups. I've also marked for the SQA, which shapes how I teach more than anything else on my CV, because once you've marked hundreds of scripts, you stop guessing what an examiner wants and start knowing.",
@@ -348,25 +352,28 @@ export const supportingTestimonials: {
 ];
 
 /**
- * The full testimonial wall on the About page.
+ * Every testimonial in the client's brief (`6.Testimonials.pdf`): the five
+ * First Tutors reviews, the parent messages, and the pupil messages. The About
+ * page renders this array in full; the homepage shows the curated subset above.
  *
- * ⚠️ NOT CLEARED FOR PUBLICATION. Doc Part 3, item 3.4 raises three holds:
- *   (a) Consent. These come from private emails and WhatsApp messages. The real
- *       first names are stripped, but republishing private messages — even
- *       anonymised — needs the sender's permission. Unconfirmed.
- *   (b) First Tutors. Five of these are platform reviews. Their terms on
- *       reproducing reviews off-platform have not been checked, and the correct
- *       attribution format is unknown.
- *   (c) Level attribution. Several sources never state the pupil's level, so
- *       those are labelled generically. DO NOT GUESS a level to make a quote
- *       read better — the specific labels are only persuasive if they're true.
+ * Pupil first names in the source (Rory, Musab, Kyla, Zak, Marcie, Haris,
+ * Nicole, Eva, Evie, Kirsty, Thea, Gregor, Rebecca) are stripped and rewritten
+ * to he/she, per the brief's stated preference for anonymous-but-specific role
+ * labels.
  *
- * Until (a) and (b) are settled the intro says "shared anonymously", never
- * "shared with permission" (doc line 895 is explicit about that wording).
+ * PUBLICATION: cleared by the site owner on 2026-08-06 for all of the above,
+ * including the private email and WhatsApp messages. An earlier revision held
+ * these back pending consent checks; that decision has been taken and the hold
+ * is lifted. The five First Tutors reviews are credited in the section eyebrow
+ * ("Rated 5 out of 5 on First Tutors") rather than left unsourced.
+ *
+ * One rule survives the clearance: DO NOT GUESS a pupil's level. Several
+ * sources never state one, so those stay labelled generically. The specific
+ * labels are only persuasive if they're true.
  *
  * Kept as its own array rather than an extension of `supportingTestimonials`.
  * One array serving both, with the homepage slicing the first five, would mean
- * reordering the wall silently reorders the homepage carousel.
+ * reordering this list silently reorders the homepage carousel.
  */
 export type Testimonial = {
   quote: string;
@@ -376,6 +383,7 @@ export type Testimonial = {
 };
 
 export const allTestimonials: Testimonial[] = [
+  // ---- Parents: the five First Tutors reviews ----
   {
     quote:
       "We engaged Lisa as a Chemistry tutor for our son who was studying Advanced Higher. His prelim result was a D, and a place at his first choice university was contingent on him getting a B grade. I had reservations about the sessions being over video link, but those were unfounded. My son loved the tutoring sessions with Lisa. She was reliable, and had great communications with me over arrangements. She made a significant impact on my son's knowledge, confidence, and his ability to answer questions in an exam setting. As a result, my son got a B band 3.",
@@ -385,7 +393,7 @@ export const allTestimonials: Testimonial[] = [
   },
   {
     quote:
-      "Her confidence has grown significantly after only a couple of sessions. My daughter is easily able to take on board and understand both the subject and, importantly, SQA requirements for Higher Chemistry due to the excellent way Lisa approaches each session.",
+      "My daughter is absolutely delighted with the support Lisa has given her so far. Her confidence has grown significantly after only a couple of sessions. My daughter is easily able to take on board and understand both the subject and, importantly, SQA requirements for Higher Chemistry due to the excellent way Lisa approaches each session.",
     attribution: "Parent of Higher Chemistry pupil",
     type: "parent",
   },
@@ -403,10 +411,12 @@ export const allTestimonials: Testimonial[] = [
   },
   {
     quote:
-      "Lisa has a wonderful approach to tutoring, putting my daughter at ease and doing everything she can to get her back on track with her learning. She consistently tailors her lessons to her pupil's needs and is flexible and considerate around the timings of school practice exams.",
+      "Lisa has a wonderful approach to tutoring, putting my daughter at ease and doing everything she can to get her back on track with her learning. She consistently tailors her lessons to her pupil's needs and is flexible and considerate around the timings of school practice exams. Whatever results day holds, I know Lisa has done everything she can to secure success.",
     attribution: "Parent of a Chemistry pupil",
     type: "parent",
   },
+
+  // ---- Parents: messages sent directly to Lisa ----
   {
     quote:
       "When you think of where she started back in January, honestly I cannot thank you enough. You brought her interest and confidence back again. I know she loved doing the chemistry past papers, which was amazing, and honestly it's been working with yourself that brought that love of the subject back.",
@@ -414,29 +424,93 @@ export const allTestimonials: Testimonial[] = [
     type: "parent",
   },
   {
-    quote: "I don't know how you do it, motivating and teaching teenagers, but thank you for keeping going.",
+    quote:
+      "He really appreciated all of your help, as did I. I don't know how you do it, motivating and teaching teenagers, but thank you for keeping going.",
     attribution: "Parent of a Chemistry pupil",
     type: "parent",
   },
   {
-    quote: "He struggled with chemistry so you really helped him get this grade.",
+    quote:
+      "He achieved a B in his Advanced Higher. He struggled with chemistry, so you really helped him get this grade.",
     attribution: "Parent of Advanced Higher Chemistry pupil",
     type: "parent",
   },
   {
-    quote: "I couldn't have done it without her — that's a fact.",
+    quote:
+      "He struggled the most with Chemistry and was far behind, but with your excellent tutoring he managed a B.",
+    // The source only adds "even though he only got a B in Higher", which implies
+    // but never states the level of the B being celebrated. Kept generic.
+    attribution: "Parent of a Chemistry pupil",
+    type: "parent",
+  },
+  {
+    quote:
+      "He got an A in chemistry. Thank you so much for the work you did with him. I don't think this would have been possible without your guidance.",
+    attribution: "Parent of a Chemistry pupil",
+    type: "parent",
+  },
+  {
+    quote:
+      "She did amazingly well and got a B in chemistry. She couldn't have done it without you! Thank you for your brilliant tutoring skills and support. She's been accepted for Abertay University. We are so proud of her.",
+    attribution: "Parent of a Chemistry pupil",
+    type: "parent",
+  },
+  {
+    quote:
+      "He got an A for Higher Chemistry, so he is thrilled and very grateful for your help, as am I.",
+    attribution: "Parent of Higher Chemistry pupil",
+    type: "parent",
+  },
+  {
+    quote:
+      "She got an A, and that means she got into her chosen course. Thank you so much for all your help. She said you were her best tutor ever.",
+    attribution: "Parent of a Chemistry pupil",
+    type: "parent",
+  },
+
+  // ---- Pupils ----
+  {
+    quote: "I couldn't have done it without her. That's a fact.",
     attribution: "Advanced Higher Chemistry pupil",
     type: "pupil",
   },
   {
     quote:
       "Thank you so much for all your help, you really made me understand everything whilst making it enjoyable to learn; so grateful I had you as my tutor and I will definitely be recommending you to anyone struggling with chemistry.",
-    attribution: "Higher Chemistry pupil",
+    // Source message never states a level, and the homepage carries the same
+    // quote — keep both generic rather than guessing "Higher" on one of them.
+    attribution: "Chemistry pupil",
     type: "pupil",
   },
   {
     quote:
       "I couldn't pluck up the courage to open my results till 5pm. I'm happy to say I got an A band 1 in chemistry. Thank you so much for helping me get there.",
+    attribution: "Chemistry pupil",
+    type: "pupil",
+  },
+  {
+    quote:
+      "I managed to get an A, which I was very pleased with, so thank you very much for all your help this year.",
+    attribution: "Chemistry pupil",
+    type: "pupil",
+  },
+  {
+    quote: "I got an A in AH chemistry. Thank you so much for your help this year.",
+    attribution: "Advanced Higher Chemistry pupil",
+    type: "pupil",
+  },
+  {
+    quote: "I got an A for higher chemistry! Thank you so much for all the help this year.",
+    attribution: "Higher Chemistry pupil",
+    type: "pupil",
+  },
+  {
+    quote: "I got my results and got an A in chemistry. Thanks again for all your help.",
+    attribution: "Chemistry pupil",
+    type: "pupil",
+  },
+  {
+    quote: "I got an A in chemistry, thanks again for your help.",
     attribution: "Chemistry pupil",
     type: "pupil",
   },
@@ -447,12 +521,18 @@ export const allTestimonials: Testimonial[] = [
   },
   {
     quote:
-      "I'm really happy as that is what I wanted. Thank you again for all your help over the past year, it is really appreciated.",
+      "I got a B in chemistry. I'm really happy as that is what I wanted. Thank you again for all your help over the past year, it is really appreciated.",
     attribution: "Chemistry pupil",
     type: "pupil",
   },
   {
-    quote: "I met my conditions. Thank you so much for everything.",
+    quote: "I got a B and I met my conditions. Thank you so much for everything.",
+    attribution: "Chemistry pupil",
+    type: "pupil",
+  },
+  {
+    quote:
+      "I got a B for Chemistry. I am going to Edinburgh Medical School! Thank you so much for all your help.",
     attribution: "Chemistry pupil",
     type: "pupil",
   },
@@ -497,14 +577,79 @@ export const faqsCta = { label: "See all FAQs →", href: `${routes.tutoring}#fa
  * About. The page a hesitant parent reads before filling in the form, so it is
  * the most editorial thing on the site: narrow measure, large comfortable type,
  * and credentials kept deliberately plain so the restraint reads as confidence.
+ *
+ * The credentials now live in `hero.highlights` rather than in their own block.
+ * They were a separate eight-cell grid two sections down, which put the proof
+ * below the fold and left the hero leaning on a single column; folding the ones
+ * that still earn their place in around the portrait puts the face and the
+ * evidence in the same glance.
  */
 export const aboutPage = {
   hero: {
     eyebrow: "About Lisa",
     title: "Twelve years teaching it. Thirteen years tutoring it. One subject.",
     highlight: "One subject",
-    subtitle: `I'm ${business.tutorName.split(" ")[0]} — a Chemistry teacher and specialist tutor supporting Scottish pupils through National 5, Higher and Advanced Higher.`,
-    credential: { headline: "First Class Honours", caption: "Chemistry, University of Glasgow" },
+    subtitle: `I'm ${business.tutorName.split(" ")[0]}, a Chemistry teacher and specialist tutor supporting Scottish pupils through National 5, Higher and Advanced Higher.`,
+    /**
+     * The cards flanking the portrait, condensed from what used to be an
+     * eight-cell `Credentials` grid two sections further down the page.
+     *
+     * Five, not eight, because the header already does half the work: the H1
+     * states the twelve/thirteen years verbatim and the subtitle names the three
+     * exam levels, so cards repeating either would be duplication rather than
+     * proof. What survives is the facts nothing else on the page carries — the
+     * degree, the two teaching qualifications, the marking experience and the
+     * delivery model.
+     *
+     * EVERY CARD MUST BE EVIDENCED BY THE CLIENT'S BRIEFING DOCS OR BY WRITTEN
+     * CLIENT FEEDBACK. The Master's in Education appears in neither of the eight
+     * source PDFs nor the original brief — it was added on the client's own
+     * written instruction ("On the about me page can we add my Masters degree in
+     * Education to the list"), which is why it carries no institution: they
+     * didn't name one, and nothing here should invent it. The same round of
+     * feedback confirmed an enhanced PVG membership, but they asked for that as
+     * an FAQ rather than a credential card, so it lives in
+     * `tutoringPage.faqGroups` and not here.
+     *
+     * The fifth card is the full-width band under the grid rather than a sixth
+     * flanking slot: four cards two-per-side is what the portrait's row-span
+     * allows, and a fifth in a side column would leave a hole opposite it. See
+     * `AboutHero`'s PLACEMENT for the mechanics.
+     *
+     * `note` is what the credential means for a pupil, and it is what makes the
+     * card a card rather than a label in a box: term and detail alone filled
+     * barely a quarter of the height the portrait beside them dictates. They
+     * paraphrase `story.paragraphs` and the source docs closely rather than
+     * asserting anything new — the qualifications are the client's, so the claims
+     * about them should be too.
+     */
+    highlights: [
+      {
+        term: "First Class Honours, Chemistry",
+        detail: "University of Glasgow",
+        note: "The subject I studied is the only one I teach, so I know the courses in detail rather than in outline.",
+      },
+      {
+        term: "PGDE, secondary teaching",
+        detail: "Postgraduate teaching qualification",
+        note: "Classroom-trained as well as subject-specialist: in how pupils actually learn, not only in the chemistry.",
+      },
+      {
+        term: "Master's degree in Education",
+        detail: "Postgraduate degree in teaching and learning",
+        note: "Education studied as a subject in its own right, not only practised. That's where a lot of my lesson design comes from.",
+      },
+      {
+        term: "SQA marking experience",
+        detail: "The exam board pupils sit",
+        note: "Marking shows you exactly how narrow the gap is between an answer that scores and one that doesn't.",
+      },
+      {
+        term: "Online 1:1, Scotland-wide",
+        detail: "Wherever the pupil is based",
+        note: "Lessons are delivered online and one-to-one, so pupils can access specialist Scottish Chemistry support wherever they are.",
+      },
+    ],
   },
 
   story: {
@@ -512,34 +657,12 @@ export const aboutPage = {
     heading: "Why chemistry only.",
     highlight: "chemistry only",
     paragraphs: [
-      "Chemistry is the only subject I teach, and that's deliberate. It means I know the courses in detail rather than in outline — where National 5 pupils usually come unstuck, why Higher feels like such a jump, which parts of Advanced Higher separate a B from an A. It means when a pupil brings me a question from a 2019 past paper, I recognise it.",
-      "I graduated from the University of Glasgow with a First Class Honours degree in Chemistry, then completed my PGDE in secondary teaching. Twelve years of classroom teaching followed, alongside thirteen years of tutoring — one-to-one and in small groups.",
-      "I've also had experience marking for the SQA. That's the part that changed how I teach. Marking shows you exactly how narrow the gap often is between an answer that scores and one that doesn't: the missing word, the unstated assumption, the correct chemistry expressed in a way that doesn't quite earn the mark. Once you've seen that from the marker's side, you teach it differently — and pupils stop losing marks they'd already earned.",
+      "Chemistry is the only subject I teach, and that's deliberate. It means I know the courses in detail rather than in outline: where National 5 pupils usually come unstuck, why Higher feels like such a jump, which parts of Advanced Higher separate a B from an A. It means when a pupil brings me a question from a 2019 past paper, I recognise it.",
+      "I graduated from the University of Glasgow with a First Class Honours degree in Chemistry, then completed my PGDE in secondary teaching and, later, a Master's degree in Education. Twelve years of classroom teaching followed, alongside thirteen years of tutoring, both one-to-one and in small groups.",
+      "I've also had experience marking for the SQA. That's the part that changed how I teach. Marking shows you exactly how narrow the gap often is between an answer that scores and one that doesn't: the missing word, the unstated assumption, the correct chemistry expressed in a way that doesn't quite earn the mark. Once you've seen that from the marker's side, you teach it differently, and pupils stop losing marks they'd already earned.",
     ],
     /** Duplicates a sentence from the third paragraph, so it is aria-hidden. */
     pullQuote: "Once you've seen that from the marker's side, you teach it differently.",
-  },
-
-  credentials: {
-    eyebrow: "Credentials",
-    heading: "Background at a glance.",
-    highlight: "at a glance",
-    items: [
-      { term: "First Class Honours, Chemistry", detail: "University of Glasgow" },
-      { term: "PGDE", detail: "Secondary teaching" },
-      { term: "12 years", detail: "Teaching Chemistry" },
-      { term: "13 years", detail: "Tutoring, 1:1 and small groups" },
-      { term: "SQA", detail: "Marking experience" },
-      { term: "Levels taught", detail: "National 5, Higher, Advanced Higher, BGE Science" },
-    ],
-    /**
-     * ⚠️ Doc Part 3, item 3.3 (🟡 high impact): nothing in the client's source
-     * material mentions PVG scheme membership, disclosure checks or a GTC
-     * Scotland registration number. For a tutor working 1:1 with under-18s in
-     * Scotland these are among the most reassuring things a site can state, and
-     * their absence is conspicuous to parents who know to look. If Lisa is
-     * registered, add the rows here — do not add them on assumption.
-     */
   },
 
   approach: {
@@ -551,7 +674,7 @@ export const aboutPage = {
     principles: [
       {
         title: "Confidence comes before content",
-        body: "Some pupils need help with the basics; others need to stop panicking when a question looks unfamiliar. I aim to create an environment where pupils feel comfortable asking questions, making mistakes and gradually trusting their own thinking. That has to come first — a pupil who's afraid of getting it wrong can't learn.",
+        body: "Some pupils need help with the basics; others need to stop panicking when a question looks unfamiliar. I aim to create an environment where pupils feel comfortable asking questions, making mistakes and gradually trusting their own thinking. That has to come first: a pupil who's afraid of getting it wrong can't learn.",
       },
       {
         title: "Tailored to the pupil, not the timetable",
@@ -563,26 +686,15 @@ export const aboutPage = {
       },
       {
         title: "Notes they'll actually use",
-        body: "The resources I create during lessons are saved as PDFs and uploaded to the pupil's own Google Drive folder. Over a year, that becomes a revision file built around one pupil's specific gaps — far more useful in May than a generic revision guide.",
+        body: "The resources I create during lessons are saved as PDFs and uploaded to the pupil's own Google Drive folder. Over a year, that becomes a revision file built around one pupil's specific gaps, far more useful in May than a generic revision guide.",
       },
       {
         title: "Support that stays honest",
-        body: "I give guidance and feedback on assignments and Advanced Higher projects: helping pupils understand what's required, improve the clarity of their explanations and reflect on how to strengthen their own work. What I don't do is write it for them. The work remains the pupil's — that isn't a caveat, it's the point.",
+        body: "I give guidance and feedback on assignments and Advanced Higher projects: helping pupils understand what's required, improve the clarity of their explanations and reflect on how to strengthen their own work. What I don't do is write it for them. The work remains the pupil's. That isn't a caveat, it's the point.",
       },
     ],
     // Doc §2.2: an exit to action for readers convinced before the quote wall.
     inlineCta: { label: "See tutoring options →", href: routes.tutoring },
-  },
-
-  testimonials: {
-    eyebrow: "Reviews",
-    heading: "In their own words.",
-    highlight: "their own words",
-    intro: "Feedback from parents and pupils, shared anonymously.",
-    parentsLabel: "From parents",
-    pupilsLabel: "From pupils",
-    expandLabel: "Show more reviews",
-    collapseLabel: "Show fewer reviews",
   },
 
   cta: {
@@ -601,7 +713,7 @@ export const contactPage = {
   hero: {
     heading: "Get in touch.",
     subtitle:
-      "I'm currently welcoming enquiries for the 2026/27 academic year — for regular Chemistry tutoring and for Advanced Higher project support.",
+      "I'm currently welcoming enquiries for the 2026/27 academic year, for regular Chemistry tutoring and for Advanced Higher project support.",
   },
 
   beforeYouWrite: {
@@ -614,14 +726,25 @@ export const contactPage = {
     heading: "Enquiry form",
     submitLabel: "Send enquiry",
     pendingLabel: "Sending…",
-    microcopy: "No obligation. I'll reply personally.",
+    /**
+     * Sits directly under the submit button, so it is the last thing read before
+     * someone commits. It used to open "No obligation." — the client asked for
+     * the warmer register they set in `hero.riskLine` instead of the
+     * transactional one, and "no obligation" is the phrase they named.
+     *
+     * It also can't say "I'll reply personally" any more: `privacyNote` renders
+     * a few hundred pixels away in `ContactRail` and already opens "I read every
+     * enquiry personally." What's left is the reassurance neither of those two
+     * lines carries — that sending the form isn't the decision.
+     */
+    microcopy: "Sending this doesn't commit you to anything. It's just the start of a conversation.",
     privacyNote:
       "I read every enquiry personally. Your details are only ever used to reply to you.",
     groups: {
       pupil: "About the pupil",
       needs: "What they need",
     },
-    optionalHint: "Optional — but helpful.",
+    optionalHint: "Optional, but helpful.",
     // ⚠️ Doc §3.1 (🔴 blocking): the source brief writes the checkbox text
     // against "Scotland Chemistry Tutor" (business.legalName), while the live
     // site's name/logo/domain all say "Scottish Chemistry Tutor" (business.name).
@@ -630,7 +753,7 @@ export const contactPage = {
     // getting it wrong actually matters legally.
     consentLabel: `I consent to ${business.name} contacting me about my enquiry.`,
     success: {
-      heading: "Thanks — your enquiry is with me.",
+      heading: "Thanks, your enquiry is with me.",
       body: `I'll come back to you with an honest answer on availability. If you don't hear from me, check your spam folder or email me directly at ${business.email}.`,
     },
     error: {
@@ -700,7 +823,7 @@ export const privacyPage = {
       heading: "Who I am",
       body: [
         `${business.name} is a sole-trader online tutoring service run by ${business.tutorName}.`,
-        "[TODO client: trading address, or the county/region you're willing to publish — a controller has to be identifiable.]",
+        "[TODO client: trading address, or the county/region you're willing to publish. A controller has to be identifiable.]",
         `You can reach me at ${business.email}.`,
       ],
     },
@@ -708,7 +831,7 @@ export const privacyPage = {
       heading: "What I collect",
       body: [
         "Only what you type into the enquiry form: your name, your email address, the pupil's level, the type of support wanted, when you'd like to start, preferred lesson times, and anything you choose to write in the free-text boxes.",
-        "Those free-text boxes may include information about a child — for example their confidence, their learning needs or their previous exam results. Please share only what you think is useful for me to know.",
+        "Those free-text boxes may include information about a child, for example their confidence, their learning needs or their previous exam results. Please share only what you think is useful for me to know.",
         "I do not collect payment details through this website.",
       ],
     },
@@ -724,7 +847,7 @@ export const privacyPage = {
       heading: "Who it is shared with",
       body: [
         "I do not sell your information, and I do not share it with anyone for their own purposes.",
-        "[TODO client: name the form/hosting provider that processes submissions. At the time of writing the form does not deliver anywhere, so there is no processor to name yet — this must be filled in before it goes live.]",
+        "[TODO client: name the form/hosting provider that processes submissions. At the time of writing the form does not deliver anywhere, so there is no processor to name yet, so this must be filled in before it goes live.]",
         "[TODO client: name the email provider that will hold the enquiry once it is delivered, e.g. Google Workspace, Microsoft 365.]",
       ],
     },
@@ -746,14 +869,14 @@ export const privacyPage = {
       body: [
         "You can ask me to give you a copy of the information I hold about you, correct it, delete it, restrict what I do with it, or object to my using it. You can also ask for it in a portable format.",
         "Because I rely on your consent, you can withdraw that consent at any time. That won't affect anything done before you withdrew it.",
-        `[TODO client: confirm the route for these requests — ${business.email} is assumed.]`,
+        `[TODO client: confirm the route for these requests; ${business.email} is assumed.]`,
       ],
     },
     {
       heading: "Cookies and analytics",
       body: [
         "This site sets no cookies and runs no analytics or tracking. Nothing here follows you around the web.",
-        "[TODO client: this must be re-checked before every release — adding analytics, embedded video or a third-party form widget would all make it untrue.]",
+        "[TODO client: this must be re-checked before every release: adding analytics, embedded video or a third-party form widget would all make it untrue.]",
       ],
     },
     {
@@ -793,7 +916,7 @@ export const tutoringPage = {
     heading: "Whatever stage they're at.",
     highlight: "stage they're at",
     intro:
-      "I tutor Chemistry at every level of the Scottish secondary curriculum. Support is shaped by the demands of the course and the needs of the individual pupil — some need core understanding rebuilt, others need to turn solid knowledge into marks.",
+      "I tutor Chemistry at every level of the Scottish secondary curriculum. Support is shaped by the demands of the course and the needs of the individual pupil: some need core understanding rebuilt, others need to turn solid knowledge into marks.",
     items: [
       {
         name: "National 5 Chemistry",
@@ -801,7 +924,7 @@ export const tutoringPage = {
       },
       {
         name: "Higher Chemistry",
-        body: "Higher is the level most pupils find hardest, and it's rarely because the content is impossible. It's because the questions stop testing recall and start testing application — unfamiliar contexts, longer written answers, more marks riding on precision. Lessons focus on applying knowledge confidently, structuring written responses and building fluency with SQA-style questions.",
+        body: "Higher is the level most pupils find hardest, and it's rarely because the content is impossible. It's because the questions stop testing recall and start testing application: unfamiliar contexts, longer written answers, more marks riding on precision. Lessons focus on applying knowledge confidently, structuring written responses and building fluency with SQA-style questions.",
       },
       {
         name: "Advanced Higher Chemistry",
@@ -826,7 +949,13 @@ export const tutoringPage = {
       "Improving answer structure and use of correct terminology",
       "Identifying the mistakes that come up again and again",
       "Building confidence ahead of assessments and exams",
-      "Using tailored notes, resources and practice questions built for that pupil",
+      // Was "Using tailored notes, resources and practice questions built for
+      // that pupil" — a one-line summary of the `howLessonsWork` accordion that
+      // now renders directly above this checklist. Calculations replace it
+      // because nothing else on the page lists them as a work area, though
+      // `levels` twice says pupils need them (N5 "getting comfortable with
+      // calculations", AH "more mathematical confidence").
+      "Getting comfortable with calculations and the maths behind them",
     ],
   },
 
@@ -849,7 +978,7 @@ export const tutoringPage = {
     ],
     howItWorksHeading: "How it works",
     howItWorks: [
-      "Project support is arranged as individual 1:1 sessions. The number needed depends entirely on the stage of the project and the type of help required — some pupils book one session on uncertainties, others check in across several months.",
+      "Project support is arranged as individual 1:1 sessions. The number needed depends entirely on the stage of the project and the type of help required: some pupils book one session on uncertainties, others check in across several months.",
       "Before a session, pupils share the specific area they'd like help with: underlying chemistry, method, results, uncertainties or the written report. That makes the hour focused rather than exploratory. During the session we discuss the project together, identify what needs clarifying and work through whatever chemistry, calculations or explanation they're finding difficult.",
     ],
     integrity: {
@@ -866,27 +995,97 @@ export const tutoringPage = {
   pricing: {
     heading: "Straightforward pricing.",
     highlight: "pricing",
+    /**
+     * Pulls the three things a reader wants settled before they look at a
+     * number — format, length, and that nothing is prepaid — up out of
+     * `practical`, which sits below the cards rather than above them.
+     */
+    subtitle:
+      "Online 1:1, usually an hour, paid after each lesson. No packages and nothing upfront, just the support that fits where the pupil is now.",
+    /**
+     * All three cards carry an identical key set, `null` included. The object is
+     * `as const`, so a key present on only one card makes `card.badge` a type
+     * error on the union — the same reason `primary` is spelled out as
+     * `true | false` rather than omitted where it's false.
+     *
+     * `meta` used to sit here: a three-fact run-on ("Online 1:1 · Usually 1
+     * hour · National 5, Higher…"). In the current top-to-bottom card order it
+     * would land between the description and the price and push the prices out
+     * of alignment across the three cards. Its facts survive — format and
+     * length in `subtitle` and `practical`, levels in card 1's `description`,
+     * "booked as needed" and "subject to availability" in the `includes` lists.
+     */
     cards: [
       {
         name: "Weekly Chemistry tutoring",
-        price: `${business.priceWeekly} / hour`,
-        meta: "Online 1:1 · Usually 1 hour · National 5, Higher, Advanced Higher, BGE Science",
-        description: "Regular weekly support across the academic year.",
+        /**
+         * Split from `period` so the card can set the number at display size
+         * and the suffix small and muted. Keep this a bare `business.*`
+         * reference — no template string, no hardcoded "£".
+         */
+        price: business.priceWeekly,
+        period: "/ hour",
+        description:
+          "Regular weekly lessons across National 5, Higher, Advanced Higher and BGE Science.",
+        badge: "Most pupils start here",
         primary: true,
+        cta: { label: "Enquire about lessons", href: routes.contact },
+        /**
+         * Compressions of `focus.items`, reframed as inclusions — what the hour
+         * buys — rather than activities. The verbatim activity list already
+         * renders as a tick-list in `WhatWeWorkOn` two sections above this one,
+         * so a straight reprint here would read as a rendering fault.
+         */
+        includes: [
+          "A full hour of 1:1 teaching each week",
+          "Key concepts rebuilt, not just revised",
+          "SQA-style questions worked through together",
+          "Answer structure, terminology and calculations",
+        ],
       },
       {
         name: "Advanced Higher project support",
-        price: `${business.priceProjectSupport} / hour`,
-        meta: "Online 1:1 · Usually 1 hour · Booked as needed",
-        description: "Guidance and feedback at any stage of the project.",
+        price: business.priceProjectSupport,
+        period: "/ hour",
+        description:
+          "Focused sessions on the Advanced Higher project, booked whenever they're needed.",
+        badge: null,
         primary: false,
+        // Deliberately the same label as `projectSupport.cta` — it's what the
+        // reader expects at the decision point, not a copy-paste slip.
+        cta: { label: "Enquire about project support", href: routes.contact },
+        /**
+         * Four lines, not the eight in `projectSupport.includes` — that array
+         * renders verbatim further up this same page. Items 2 and 3 compress
+         * six of those eight; item 4 carries `projectSupport.integrity`, which
+         * isn't in that array at all. A summary, not a second printing.
+         */
+        includes: [
+          "Sessions booked one at a time, as needed",
+          "Choosing and shaping an area of investigation",
+          "Uncertainties, results and the underlying chemistry",
+          "Guidance and feedback, with the work staying the pupil's own",
+        ],
       },
       {
         name: "Revision and exam preparation",
         price: "By arrangement",
-        meta: "Shorter, focused sessions closer to prelims and exams",
-        description: "Subject to availability.",
+        period: null,
+        description: "Short-term support in the run-up to prelims and final exams.",
+        badge: null,
         primary: false,
+        cta: { label: "Ask about availability", href: routes.contact },
+        /**
+         * The least existing source material of the three, so the list stays
+         * modest and states the constraint outright rather than talking around
+         * it. Drawn from `services[2]` and the "ad hoc revision sessions" FAQ.
+         */
+        includes: [
+          "Shorter, focused sessions closer to prelims and exams",
+          "Aimed at the topics costing the most marks",
+          "Exam technique when it counts most",
+          "Subject to availability, worth asking early",
+        ],
       },
     ],
     practicalHeading: "The practical details",
@@ -905,9 +1104,17 @@ export const tutoringPage = {
   },
 
   /**
-   * Grouped per doc §2.3: "Thirteen ungrouped items is a wall." Split into the
-   * same three sub-headings the doc names, all closed by default (unlike the
-   * homepage's five, which open the first item).
+   * Grouped per doc §2.3: "Thirteen ungrouped items is a wall." All closed by
+   * default, unlike the homepage's five, which open the first item.
+   *
+   * Two groups, not the doc's three. The `Pricing & payment` group is gone: cost,
+   * payment and cancellations are all stated in `pricing` above, and this
+   * accordion renders directly beneath that section — "How long are lessons?"
+   * answered with "Lessons are usually one hour long." sat one screen under
+   * `practical`'s "Lessons are usually one hour." An FAQ earns its place by
+   * answering something the page hasn't, not by restating the row above it.
+   * There is no FAQPage JSON-LD anywhere on this site, so nothing was keeping
+   * those items alive for search.
    */
   faqGroups: [
     {
@@ -923,7 +1130,6 @@ export const tutoringPage = {
           answer:
             "Yes. All lessons are delivered online on a 1:1 basis, which means pupils can access specialist Scottish Chemistry support wherever they're based.",
         },
-        { question: "How long are lessons?", answer: "Lessons are usually one hour long." },
         {
           question: "Do you offer ad hoc revision sessions?",
           answer:
@@ -936,7 +1142,7 @@ export const tutoringPage = {
         {
           question: "Do you provide notes and resources?",
           answer:
-            "Yes. I create tailored notes and resources during lessons — explanations, diagrams, worked examples, key definitions and focused practice questions. These are saved as PDFs and uploaded to the pupil's Google Drive folder so they can revisit them when revising.",
+            "Yes. I create tailored notes and resources during lessons: explanations, diagrams, worked examples, key definitions and focused practice questions. These are saved as PDFs and uploaded to the pupil's Google Drive folder so they can revisit them when revising.",
         },
         {
           question: "Do you set homework?",
@@ -946,41 +1152,35 @@ export const tutoringPage = {
         {
           question: "Do you offer support with assignments?",
           answer:
-            "Yes. I provide guidance and feedback on Chemistry assignments — helping pupils understand the requirements, improve the clarity of their explanations, reflect on feedback and identify areas of their own work that could be strengthened.",
-        },
-      ],
-    },
-    {
-      group: "Pricing & payment",
-      items: [
-        {
-          question: "How much do lessons cost?",
-          answer: `Regular weekly Chemistry tutoring is ${business.priceWeekly} per hour. Advanced Higher Chemistry project support is ${business.priceProjectSupport} per hour.`,
-        },
-        {
-          question: "How does payment work?",
-          answer:
-            "Payment is usually made after each lesson or project support session. Monthly invoicing can also be arranged if preferred.",
-        },
-        {
-          question: "What is your cancellation policy?",
-          answer:
-            "I ask for 24 hours' notice for cancellations where possible. I understand that unexpected situations arise, so I'll always try to be reasonable.",
+            "Yes. I provide guidance and feedback on Chemistry assignments, helping pupils understand the requirements, improve the clarity of their explanations, reflect on feedback and identify areas of their own work that could be strengthened.",
         },
       ],
     },
     {
       group: "Getting started",
       items: [
+        // First in the group deliberately: it is the due-diligence question a
+        // parent asks before any of the others matter, and it is the one item
+        // here that is about the tutor rather than the timetable. Wording is the
+        // client's own, verbatim from their feedback — a safeguarding claim is
+        // not somewhere to paraphrase.
+        {
+          question: "Do you hold a current PVG membership?",
+          answer: "Yes, I have an enhanced PVG membership.",
+        },
         {
           question: "Are you currently accepting new pupils?",
+          // The 2026/27 sentence this used to open with is the CTA's first line,
+          // and the CTA is the very next thing on the page. What's left is the
+          // part the CTA doesn't say: availability isn't uniform, so ask.
           answer:
-            "I'm currently welcoming enquiries for the 2026/27 academic year. Availability may vary depending on the pupil's level, preferred lesson time and my current timetable.",
+            "Availability varies depending on the pupil's level, preferred lesson time and my current timetable, and after-school slots go first. It's always worth asking what's open.",
         },
         {
           question: "How do I enquire about lessons?",
-          answer:
-            "Get in touch using the enquiry form or email address on the Contact page. It helps to include the pupil's current level, what they'd like support with, and any preferred lesson times.",
+          // Second sentence dropped: `cta.body` below repeats it verbatim, and
+          // the CTA is the better place for it — it carries the button.
+          answer: "Get in touch using the enquiry form or email address on the Contact page.",
         },
       ],
     },

@@ -1,19 +1,24 @@
 import type { Metadata } from "next";
 import AboutHero from "@/components/sections/about/AboutHero";
 import AboutStory from "@/components/sections/about/AboutStory";
-import Credentials from "@/components/sections/about/Credentials";
 import Approach from "@/components/sections/about/Approach";
-import TestimonialsWall from "@/components/sections/about/TestimonialsWall";
+import Testimonials from "@/components/sections/Testimonials";
 import CTA from "@/components/sections/CTA";
 import { meta, aboutPage } from "@/lib/content";
 
 /**
  * The page a hesitant parent reads before filling in the form, so it runs
- * story → proof → method → social proof → action.
+ * story → proof → method → social proof → action. The proof used to be its own
+ * `Credentials` band here; it is now folded into the hero, around the portrait,
+ * so the qualifications land in the first screen rather than the third.
  *
  * Backgrounds alternate so no two filled bands touch:
- * Hero(white) · Story(grey) · Credentials(white) · Approach(grey) ·
- * Testimonials(white) · CTA(brand).
+ * Hero(white) · Story(grey) · Approach(white) · Testimonials(grey) · CTA(brand).
+ *
+ * Approach is white for that reason. Dropping the white `Credentials` band left
+ * it butting straight onto the grey Story, and it already butted onto a grey
+ * Testimonials — this comment used to claim Testimonials was white, which it has
+ * not been for some time.
  */
 export const metadata: Metadata = {
   title: meta.about.title,
@@ -25,10 +30,9 @@ export default function About() {
     <>
       <AboutHero />
       <AboutStory />
-      <Credentials />
       <Approach />
-      <TestimonialsWall />
-      <CTA {...aboutPage.cta} id="about-cta" showTiles={false} />
+      <Testimonials showAll />
+      <CTA {...aboutPage.cta} id="about-cta" />
     </>
   );
 }

@@ -12,8 +12,8 @@ import { contactPage } from "@/lib/content";
  * that will live on Chemistry Tutoring — doc §2.4 splits "how does it work"
  * from "how do I start", and this page only carries the latter.
  *
- * `size="sm"`: hairline rows, no fill. Four tinted blocks this close to the
- * form would compete with it for attention.
+ * Accordion left at the default `md` size (filled panels) to match the FAQ
+ * treatment used on the homepage and Chemistry Tutoring page.
  */
 export default function ContactFaqs() {
   return (
@@ -27,7 +27,7 @@ export default function ContactFaqs() {
             </SectionHeading>
           </div>
 
-          <Accordion items={contactPage.faqs} size="sm" />
+          <Accordion items={contactPage.faqs} />
         </motion.div>
       </Container>
     </section>

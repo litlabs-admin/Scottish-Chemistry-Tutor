@@ -107,13 +107,13 @@ function PanelHeader({ reduced, children }: { reduced: boolean; children: ReactN
  */
 const PUPIL_MESSAGES = [
   { text: "Le Chatelier didn’t land in class at all", width: "max-w-[86%]" },
-  { text: "and prelim Q4(b) — I got 1 out of 3", width: "max-w-[74%]" },
+  { text: "and prelim Q4(b), I got 1 out of 3", width: "max-w-[74%]" },
   { text: "can we start there?", width: "max-w-[52%]" },
 ];
 
 const PLAN_ROWS = [
   "Le Chatelier, from zero",
-  "Kc — one worked example",
+  "Kc: one worked example",
   "Prelim Q4(b), properly",
 ];
 
@@ -282,10 +282,10 @@ function BuildPanel({ reduced }: { reduced: boolean }) {
 /* ── 3. "Everything is saved, and it compounds" ────────────────────────── */
 
 const SAVED_NOTES = [
-  { name: "Wk 12 — Equilibrium & Kc.pdf", meta: "Saved today", latest: true },
-  { name: "Wk 11 — Redox titrations.pdf", meta: "5 Sep", latest: false },
-  { name: "Wk 10 — Bonding & properties.pdf", meta: "28 Aug", latest: false },
-  { name: "Wk 09 — Mole calculations.pdf", meta: "21 Aug", latest: false },
+  { name: "Wk 12 - Equilibrium & Kc.pdf", meta: "Saved today", latest: true },
+  { name: "Wk 11 - Redox titrations.pdf", meta: "5 Sep", latest: false },
+  { name: "Wk 10 - Bonding & properties.pdf", meta: "28 Aug", latest: false },
+  { name: "Wk 09 - Mole calculations.pdf", meta: "21 Aug", latest: false },
 ];
 
 function KeepPanel({ reduced }: { reduced: boolean }) {
@@ -301,7 +301,7 @@ function KeepPanel({ reduced }: { reduced: boolean }) {
             />
           </span>
           <span className={`${headerLabel} truncate`}>
-            Higher Chemistry &mdash; pupil&rsquo;s folder
+            Higher Chemistry, pupil&rsquo;s folder
           </span>
         </span>
         <span className={`${headerMeta} shrink-0`}>24 files</span>

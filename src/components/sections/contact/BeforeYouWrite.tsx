@@ -6,10 +6,10 @@ import { reveal } from "@/lib/motion";
 import { contactPage } from "@/lib/content";
 
 /**
- * Its own narrow band above the form. Doc §2.4 puts "what helps" in a sticky
- * side rail, but the section-order list (line 947) puts it at position 2 —
- * above the form. A band up here satisfies both: nothing is duplicated, and on
- * mobile the reader still meets it in the doc's stated order before the fields.
+ * Its own narrow band between the form and the FAQs. Doc §2.4 puts "what helps"
+ * in a sticky side rail; this keeps it as a standalone band instead, so nothing
+ * is duplicated. It sits after the form so the fields — the page's one primary
+ * action — are the first thing the reader reaches.
  */
 export default function BeforeYouWrite() {
   const { beforeYouWrite } = contactPage;

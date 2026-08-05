@@ -8,7 +8,12 @@ import Carousel from "@/components/ui/Carousel";
 import TestimonialCard from "@/components/ui/TestimonialCard";
 import SectionHeading, { Highlight, Eyebrow } from "@/components/ui/SectionHeading";
 import { reveal } from "@/lib/motion";
-import { featuredTestimonial, supportingTestimonials, testimonialsCta } from "@/lib/content";
+import {
+  allTestimonials,
+  featuredTestimonial,
+  supportingTestimonials,
+  testimonialsCta,
+} from "@/lib/content";
 
 /**
  * The featured quote leads the track, then the supporting five follow. Flatten
@@ -22,7 +27,7 @@ import { featuredTestimonial, supportingTestimonials, testimonialsCta } from "@/
  * could infer. Every card is now the same white panel on the tinted band; the
  * pupil pull-quote does the emphasis on its own.
  */
-const items = [
+const curated = [
   {
     quote: featuredTestimonial.quote,
     pupilLine: featuredTestimonial.pupilLine,
@@ -32,13 +37,23 @@ const items = [
   ...supportingTestimonials.map((t) => ({ ...t, pupilLine: undefined })),
 ];
 
+/** Every quote in the client's brief, for the About page. */
+const full = allTestimonials.map((t) => ({ ...t, pupilLine: t.pullLine }));
+
 /**
  * Sized to sit inside one viewport at 1080p rather than the ~1100px the section
  * used to run: `md` heading instead of `lg` (48 vs 64 at desk), 80px section
  * padding instead of 120, and the watermark glyph moved out of the card's flow
  * into the top-right corner, which alone took ~50px off every card.
+ *
+ * `showAll` is what separates the two call sites. The homepage runs the curated
+ * six and points at About with "Read more reviews →"; About honours that promise
+ * by running every quote in the brief, and drops the link because it would
+ * point at itself.
  */
-export default function Testimonials() {
+export default function Testimonials({ showAll = false }: { showAll?: boolean }) {
+  const items = showAll ? full : curated;
+
   return (
     <section
       id="testimonials"
@@ -49,7 +64,7 @@ export default function Testimonials() {
           {...reveal()}
           className="mb-8 flex flex-col items-center gap-3 text-center tab:mb-10"
         >
-          <Eyebrow>
+          <Eyebrow className="flex-col gap-1">
             <span className="flex items-center gap-1" aria-hidden="true">
               {[0, 1, 2, 3, 4].map((n) => (
                 // 12px, down from 14: without the pill's padding the stars now
@@ -68,16 +83,18 @@ export default function Testimonials() {
               rather than below the track: this section is deliberately tuned to
               sit inside one viewport at 1080p, and the carousel arrows already
               occupy the space underneath. */}
-          <Button href={testimonialsCta.href} variant="tertiary" size="sm">
-            {testimonialsCta.label}
-          </Button>
+          {!showAll && (
+            <Button href={testimonialsCta.href} variant="tertiary" size="sm">
+              {testimonialsCta.label}
+            </Button>
+          )}
         </motion.div>
 
         <motion.div {...reveal(0.1)}>
           <Carousel ariaLabel="Testimonials" controlsAlign="center" controlsClassName="mt-8">
-            {items.map((t) => (
+            {items.map((t, i) => (
               <li
-                key={t.attribution + t.quote.slice(0, 24)}
+                key={`${i}-${t.attribution}`}
                 /* Three across at desk, derived from the track so the last
                    card never clips against the container edge. */
                 className="w-[290px] shrink-0 snap-start tab:w-[360px] desk:w-[calc((100%-48px)/3)]"

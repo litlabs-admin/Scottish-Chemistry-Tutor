@@ -23,12 +23,19 @@ export default function WordScrollReveal({
   text,
   mutedColor = "color-mix(in srgb, var(--color-ink) 30%, transparent)",
   activeColor = "var(--color-ink)",
+  highlight,
+  highlightColor = "var(--color-brand)",
   startOffset = 0.2,
   endOffset = 0.5,
 }: {
   text: string;
   mutedColor?: string;
   activeColor?: string;
+  /** A trailing/leading run of words within `text` (matched ignoring punctuation
+   *  and case) that wipes in `highlightColor` instead of `activeColor` — the
+   *  scroll-reveal equivalent of wrapping a phrase in `<Highlight>`. */
+  highlight?: string;
+  highlightColor?: string;
   /** Progress hits 0 when the block's top reaches (1 - startOffset) down the viewport. */
   startOffset?: number;
   /** Progress hits 1 when the block's bottom reaches endOffset down the viewport. */
@@ -37,6 +44,7 @@ export default function WordScrollReveal({
   const ref = useRef<HTMLSpanElement>(null);
   const revealed = useReducedMotionSafe();
   const words = text.split(" ");
+  const highlightRange = findHighlightRange(words, highlight);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -57,12 +65,38 @@ export default function WordScrollReveal({
           start={i / words.length}
           end={(i + 1) / words.length}
           mutedColor={mutedColor}
-          activeColor={activeColor}
+          activeColor={
+            highlightRange && i >= highlightRange[0] && i < highlightRange[1]
+              ? highlightColor
+              : activeColor
+          }
           revealed={revealed}
         />
       ))}
     </span>
   );
+}
+
+/** Finds the contiguous slice of `words` that spells out `highlight`, comparing
+ *  words with trailing punctuation stripped so a heading's closing "." doesn't
+ *  break the match. Returns `[start, end)` word indices, or null if not found. */
+function findHighlightRange(words: string[], highlight?: string): [number, number] | null {
+  if (!highlight) return null;
+  const clean = (w: string) => w.replace(/[.,!?;:]+$/, "").toLowerCase();
+  const target = highlight.trim().split(" ").map(clean);
+  if (target.length === 0) return null;
+
+  for (let i = 0; i <= words.length - target.length; i++) {
+    let matches = true;
+    for (let j = 0; j < target.length; j++) {
+      if (clean(words[i + j]) !== target[j]) {
+        matches = false;
+        break;
+      }
+    }
+    if (matches) return [i, i + target.length];
+  }
+  return null;
 }
 
 function Word({

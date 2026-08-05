@@ -4,7 +4,8 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import Container from "@/components/ui/Container";
-import SectionHeading, { Highlight, Eyebrow } from "@/components/ui/SectionHeading";
+import SectionHeading, { Eyebrow } from "@/components/ui/SectionHeading";
+import WordScrollReveal from "@/components/ui/WordScrollReveal";
 import { reveal } from "@/lib/motion";
 import { tutoringPage } from "@/lib/content";
 
@@ -20,15 +21,27 @@ export default function TutoringLevels() {
   return (
     <section id="levels" className="scroll-mt-24 py-16 tab:py-20 desk:py-[110px]">
       <Container>
-        <motion.div {...reveal()} className="mb-10 flex max-w-[680px] flex-col gap-4 tab:mb-14">
-          <Eyebrow>What I teach</Eyebrow>
-          <SectionHeading size="md">
-            Whatever <Highlight>stage they&rsquo;re at</Highlight>.
+        {/* Centred, and the heading wipes in word by word on scroll — the same
+            treatment `Problem` and `AboutStory` use for their title blocks. The
+            block deliberately carries no `reveal()` of its own: the wipe *is*
+            the entrance, and a y:30 transform on an ancestor would shift the
+            rect `useScroll` measures the heading against. */}
+        <div className="mx-auto mb-10 flex max-w-[680px] flex-col items-center gap-4 text-center tab:mb-14">
+          <motion.div {...reveal()}>
+            <Eyebrow>What I teach</Eyebrow>
+          </motion.div>
+
+          <SectionHeading size="md" align="center">
+            <WordScrollReveal text={levels.heading} highlight={levels.highlight} />
           </SectionHeading>
-          <p className="font-body text-[17px] leading-[1.55] font-medium text-[var(--color-ink-muted)] tab:text-[18px]">
+
+          <motion.p
+            {...reveal(0.1)}
+            className="font-body text-[17px] leading-[1.55] font-medium text-[var(--color-ink-muted)] tab:text-[18px]"
+          >
             {levels.intro}
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
         <div className="flex flex-col">
           {levels.items.map((level, i) => (

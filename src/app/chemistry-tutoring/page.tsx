@@ -10,8 +10,14 @@ import CTA from "@/components/sections/CTA";
 import { meta, tutoringPage } from "@/lib/content";
 
 /**
- * The full page: hero → who I support → what we work on → inside a lesson →
- * project support → pricing → FAQs → CTA, matching doc §2.3's section order.
+ * The full page: hero → who I support → inside a lesson → what we work on →
+ * project support → pricing → FAQs → CTA.
+ *
+ * "Inside a lesson" runs before "what we work on" so the reader gets the shape
+ * of the hour before the checklist of what fills it. That puts the grey
+ * `WhatWeWorkOn` band directly above brand-light `ProjectSupport` — #f8f8f8 and
+ * #eaf1fb are close enough in lightness to read as one continuous band, so
+ * `WhatWeWorkOn` carries a `border-b` hairline to keep the boundary legible.
  *
  * `HowLessonsWork` is the homepage's accordion-plus-illustration section,
  * reused as-is rather than rebuilt as alternating rows: it already carries the
@@ -36,12 +42,12 @@ export default function ChemistryTutoring() {
     <>
       <TutoringHero />
       <TutoringLevels />
-      <WhatWeWorkOn />
       <HowLessonsWork />
+      <WhatWeWorkOn />
       <ProjectSupport />
       <Pricing />
       <TutoringFaqs />
-      <CTA {...tutoringPage.cta} showTiles={false} />
+      <CTA {...tutoringPage.cta} />
     </>
   );
 }
