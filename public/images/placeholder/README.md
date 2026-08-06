@@ -15,12 +15,15 @@ client's own photograph and stays, as does `../pupils/`.
 
 | File | Used in | Needs |
 |---|---|---|
-| `hero-left.jpg` | `sections/Hero.tsx`, large mosaic image, left | A real 1:1 online lesson scene, landscape, ~1600px wide |
 | `hero-right.jpg` | `sections/Hero.tsx`, mosaic image, right (≥1440px only) | A pupil studying, portrait orientation, ~900px wide |
 | `badge-1..4.png` | `ui/FloatingTile.tsx` via `Hero.tsx` and `CTA.tsx` | Cut-out figures on **transparent** backgrounds, ≥600px on the long edge. Current files are only ~300px and will soften if the tiles grow. |
 
 The old `avatar-1..4.jpg` have been removed. The hero avatar stack now uses
 client-supplied photography in `../pupils/` — see the README there.
+
+`hero-left.jpg` has also been removed. The large left-hand mosaic image is now
+`../tutoring-session.jpg`, supplied for the site rather than lifted from the
+template.
 
 ## Where to change them
 

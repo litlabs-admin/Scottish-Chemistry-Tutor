@@ -117,12 +117,16 @@ export default function Hero() {
             className="relative h-[260px] overflow-hidden rounded-[var(--radius-card)] tab:h-[420px]"
           >
             <Image
-              src="/images/placeholder/hero-left.jpg"
-              alt="A one-to-one online Chemistry lesson in progress, with past-paper questions on the desk"
+              src="/images/tutoring-session.jpg"
+              alt="A tutor working through written problems alongside pupils at a study table"
               fill
               priority
               sizes="(min-width: 1440px) 520px, (min-width: 810px) 50vw, 100vw"
-              className="object-cover"
+              /* The card is portrait at `tab`, so a centred crop of this
+                 landscape frame would cut the tutor out of the left third and
+                 leave only the table. Biasing the crop left keeps her and the
+                 nearest pupil in shot at every breakpoint. */
+              className="object-cover object-[35%_center]"
             />
           </motion.div>
 
