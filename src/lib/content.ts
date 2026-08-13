@@ -752,6 +752,10 @@ export const contactPage = {
     // trading name with the client before launch — this is the one line where
     // getting it wrong actually matters legally.
     consentLabel: `I consent to ${business.name} contacting me about my enquiry.`,
+    captchaLabel: "I am human",
+    captchaError: "Please confirm you're not a robot.",
+    emailSubject: "New enquiry from the website",
+    emailFromName: `${business.name} website`,
     success: {
       heading: "Thanks, your enquiry is with me.",
       body: `I'll come back to you with an honest answer on availability. If you don't hear from me, check your spam folder or email me directly at ${business.email}.`,
@@ -847,7 +851,8 @@ export const privacyPage = {
       heading: "Who it is shared with",
       body: [
         "I do not sell your information, and I do not share it with anyone for their own purposes.",
-        "[TODO client: name the form/hosting provider that processes submissions. At the time of writing the form does not deliver anywhere, so there is no processor to name yet, so this must be filled in before it goes live.]",
+        "The enquiry form is processed by Web3Forms, which transmits what you submit to my inbox by email and does not otherwise retain or use it.",
+        "The form also uses hCaptcha (Intuition Machines, Inc.) to tell human visitors from automated spam. hCaptcha may process a small amount of technical data from your browser to make that judgement.",
         "[TODO client: name the email provider that will hold the enquiry once it is delivered, e.g. Google Workspace, Microsoft 365.]",
       ],
     },
@@ -875,8 +880,9 @@ export const privacyPage = {
     {
       heading: "Cookies and analytics",
       body: [
-        "This site sets no cookies and runs no analytics or tracking. Nothing here follows you around the web.",
-        "[TODO client: this must be re-checked before every release: adding analytics, embedded video or a third-party form widget would all make it untrue.]",
+        "This site runs no analytics or advertising tracking. Nothing here follows you around the web.",
+        "The one exception is the contact form: it uses hCaptcha to tell human visitors from automated spam, which may set a cookie and collect device and browser signals for that purpose only. It only runs on the contact page, and only when you use the form.",
+        "[TODO client: this must be re-checked before every release: adding analytics, embedded video or another third-party widget beyond hCaptcha would make the first line untrue.]",
       ],
     },
     {

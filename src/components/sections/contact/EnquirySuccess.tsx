@@ -3,9 +3,9 @@ import { contactPage } from "@/lib/content";
 
 /**
  * Replaces the form in place on success — a real page state, not a toast,
- * per doc §2.4. Restates the submitted name and repeats the fallback email, so
- * it works exactly the same whether JS ran the action or the browser posted the
- * form natively.
+ * per doc §2.4. Restates the submitted name and repeats the fallback email.
+ * Since hCaptcha requires JavaScript, this state is only ever reached via the
+ * client action now — there is no working no-JS native-POST path.
  *
  * `ref` is a plain prop here (React 19 function components accept `ref`
  * without `forwardRef`), so the client `EnquiryForm` above it can move focus to

@@ -2,12 +2,16 @@
 
 import {
   HONEYPOT_FIELD,
+  HCAPTCHA_FIELD,
   TEXT_FIELDS,
+  FIELD_LABELS,
   validateEnquiry,
   type EnquiryState,
   type EnquiryValues,
 } from "@/lib/enquiry";
 import { contactPage } from "@/lib/content";
+
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
 
 function coerceValues(formData: FormData): EnquiryValues {
   const values = {} as EnquiryValues;
@@ -34,22 +38,45 @@ export async function submitEnquiry(
   }
 
   const errors = validateEnquiry(values);
+
+  const captchaToken = String(formData.get(HCAPTCHA_FIELD) ?? "");
+  if (!captchaToken) {
+    errors.captcha = contactPage.form.captchaError;
+  }
+
   if (Object.keys(errors).length > 0) {
     return { status: "invalid", errors, values };
   }
 
   try {
-    // ── TODO: DELIVERY NOT IMPLEMENTED ──────────────────────────────────
-    // Nothing is sent anywhere. Three blockers before this can go live:
-    //   1. business.email in content.ts is a placeholder, never confirmed by
-    //      the client (doc Part 3, item 3.2 territory).
-    //   2. No transport is chosen: no dependency installed, no env var set,
-    //      no provider account. Options include Resend, an SMTP relay, or a
-    //      form-backend service — pick one once the inbox is confirmed.
-    //   3. The privacy policy (src/app/privacy/page.tsx) must name the actual
-    //      processor before real enquiry data is allowed to flow through one.
-    console.info("[enquiry] would send:", values);
-  } catch {
+    const emailBody = TEXT_FIELDS.filter((field) => values[field]).reduce<Record<string, string>>(
+      (body, field) => {
+        body[FIELD_LABELS[field]] = values[field];
+        return body;
+      },
+      {},
+    );
+
+    const res = await fetch(WEB3FORMS_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        access_key: process.env.WEB3FORMS_ACCESS_KEY,
+        [HCAPTCHA_FIELD]: captchaToken,
+        subject: contactPage.form.emailSubject,
+        from_name: contactPage.form.emailFromName,
+        email: values.email,
+        ...emailBody,
+      }),
+    });
+
+    const result = await res.json();
+    if (!res.ok || !result.success) {
+      console.error("[enquiry] Web3Forms rejected submission:", result.message ?? res.status);
+      return { status: "error", message: contactPage.form.error.message, values };
+    }
+  } catch (err) {
+    console.error("[enquiry] Web3Forms request failed:", err);
     return { status: "error", message: contactPage.form.error.message, values };
   }
 

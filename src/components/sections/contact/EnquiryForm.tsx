@@ -4,13 +4,15 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
 import { TextInput, Textarea, Select, Checkbox } from "@/components/ui/FormField";
+import HCaptchaField from "@/components/ui/HCaptchaField";
 import { reveal } from "@/lib/motion";
-import { contactPage } from "@/lib/content";
+import { contactPage, business } from "@/lib/content";
 import {
   PUPIL_LEVELS,
   SUPPORT_TYPES,
   START_TIMES,
   HONEYPOT_FIELD,
+  FIELD_LABELS,
   initialEnquiryState,
   validateField,
   type EnquiryField,
@@ -18,18 +20,6 @@ import {
 } from "@/lib/enquiry";
 import { submitEnquiry } from "@/app/contact/actions";
 import EnquirySuccess from "./EnquirySuccess";
-
-const FIELD_LABELS: Record<EnquiryField, string> = {
-  name: "Name",
-  email: "Email address",
-  level: "Pupil's level",
-  supportType: "Type of support needed",
-  helpWith: "What would the pupil like help with?",
-  preferredTimes: "Preferred lesson times",
-  startWhen: "When are you hoping to start?",
-  anythingElse: "Anything else I should know?",
-  consent: "Consent",
-};
 
 /**
  * Blur-time and submit-time validation share `validateField` from lib/enquiry,
@@ -84,6 +74,14 @@ export default function EnquiryForm() {
       const message = validateField(field, value);
       setClientErrors((prev) => ({ ...prev, [field]: message }));
     }
+  }
+
+  function handleCaptchaSolvedChange(solved: boolean) {
+    setDismissed((prev) => new Set(prev).add("captcha"));
+    setClientErrors((prev) => ({
+      ...prev,
+      captcha: solved ? undefined : contactPage.form.captchaError,
+    }));
   }
 
   const invalidFields = (Object.keys(serverErrors) as EnquiryField[]).filter(
@@ -256,6 +254,19 @@ export default function EnquiryForm() {
         error={errorFor("consent")}
         onChange={(e) => handleChange("consent", e.target.checked)}
       />
+
+      <HCaptchaField error={errorFor("captcha")} onSolvedChange={handleCaptchaSolvedChange} />
+
+      <noscript>
+        <p className="font-body text-[14px] font-medium text-[var(--color-ink-muted)]">
+          This form needs JavaScript to verify you&apos;re not a robot. Please email me directly
+          at{" "}
+          <a href={`mailto:${business.email}`} className="underline underline-offset-2">
+            {business.email}
+          </a>{" "}
+          instead.
+        </p>
+      </noscript>
 
       <motion.div {...reveal()} className="flex flex-col items-start gap-3">
         <Button type="submit" disabled={pending} className="w-full tab:w-auto">

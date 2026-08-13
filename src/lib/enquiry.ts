@@ -38,6 +38,14 @@ export const START_TIMES = [
  */
 export const HONEYPOT_FIELD = "contact-preference";
 
+/**
+ * Web3Forms proxies hCaptcha on free plans: this shared sitekey and the
+ * `h-captcha-response` field name are theirs, not ours — no hCaptcha account
+ * needed, and Web3Forms holds the secret that verifies the token.
+ */
+export const HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+export const HCAPTCHA_FIELD = "h-captcha-response";
+
 export const TEXT_FIELDS = [
   "name",
   "email",
@@ -50,7 +58,24 @@ export const TEXT_FIELDS = [
 ] as const;
 
 export type EnquiryTextField = (typeof TEXT_FIELDS)[number];
-export type EnquiryField = EnquiryTextField | "consent";
+export type EnquiryField = EnquiryTextField | "consent" | "captcha";
+
+/**
+ * Shared by the client form and the server action's Web3Forms email body, so
+ * the two can never disagree about what a field is called.
+ */
+export const FIELD_LABELS: Record<EnquiryField, string> = {
+  name: "Name",
+  email: "Email address",
+  level: "Pupil's level",
+  supportType: "Type of support needed",
+  helpWith: "What would the pupil like help with?",
+  preferredTimes: "Preferred lesson times",
+  startWhen: "When are you hoping to start?",
+  anythingElse: "Anything else I should know?",
+  consent: "Consent",
+  captcha: "Captcha",
+};
 
 export type EnquiryValues = Record<EnquiryTextField, string> & { consent: boolean };
 
