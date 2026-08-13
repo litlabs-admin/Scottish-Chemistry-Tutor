@@ -1,5 +1,13 @@
-"use server";
-
+/**
+ * Runs in the browser, not on the server: Web3Forms' free plan rejects
+ * server-originated submissions ("Use our API in client side or contact
+ * support with server IP address (Pro plan is required)"), so this can't be
+ * a "use server" action despite living next to the route. It's still passed
+ * straight to useActionState from the client component, which works fine
+ * with a plain client function — React only needs a server action reference
+ * for the no-JS progressive-enhancement case, and this form already requires
+ * JS for the hCaptcha widget.
+ */
 import {
   HONEYPOT_FIELD,
   HCAPTCHA_FIELD,
@@ -61,7 +69,7 @@ export async function submitEnquiry(
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        access_key: process.env.WEB3FORMS_ACCESS_KEY,
+        access_key: process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY,
         [HCAPTCHA_FIELD]: captchaToken,
         subject: contactPage.form.emailSubject,
         from_name: contactPage.form.emailFromName,
