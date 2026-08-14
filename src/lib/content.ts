@@ -58,12 +58,12 @@ export const meta = {
   home: {
     title: "Scottish Chemistry Tutor | Online National 5, Higher & Advanced Higher Chemistry",
     description:
-      "Specialist online 1:1 Chemistry tutoring for Scottish pupils. Taught by a Chemistry teacher with 12 years' classroom experience and SQA marking experience. Now taking enquiries for 2026/27.",
+      "Specialist online 1:1 Chemistry tutoring for Scottish pupils. Taught by a Chemistry teacher with 12 years' classroom experience and Qualifications Scotland marking experience. Now taking enquiries for 2026/27.",
   },
   about: {
     title: "About Lisa | Scottish Chemistry Tutor",
     description:
-      "Chemistry teacher, tutor and SQA marker. First Class Honours from the University of Glasgow, PGDE, a Master's in Education, 12 years teaching and 13 years tutoring National 5, Higher and Advanced Higher Chemistry.",
+      "Chemistry teacher, tutor and Qualifications Scotland marker. First Class Honours from the University of Glasgow, PGDE, a Master's in Education, 12 years teaching and 13 years tutoring National 5, Higher and Advanced Higher Chemistry.",
   },
   tutoring: {
     title: "Chemistry Tutoring | National 5, Higher & Advanced Higher | Online 1:1",
@@ -104,7 +104,7 @@ export const hero = {
   ],
   highlight: "how it's marked",
   subtitle:
-    "Specialist online 1:1 tutoring for Scottish pupils studying National 5, Higher and Advanced Higher Chemistry, taught by a Chemistry teacher with twelve years in the classroom and experience marking for the SQA.",
+    "Specialist online 1:1 tutoring for Scottish pupils studying National 5, Higher and Advanced Higher Chemistry, taught by a Chemistry teacher with twelve years in the classroom and experience marking for Qualifications Scotland (formerly known as SQA).",
   primaryCta: { label: "Enquire about lessons", href: routes.contact },
   // TODO round 2: → `${routes.tutoring}#how-lessons-work` once that section exists.
   // Left on the homepage anchor deliberately: re-pointing it now would trade a
@@ -118,7 +118,7 @@ export const credibilityStrip = [
   { stat: "12 years", label: "teaching Chemistry in Scottish schools" },
   { stat: "13 years", label: "tutoring one-to-one and in small groups" },
   { stat: "First Class Honours", label: "Chemistry, University of Glasgow" },
-  { stat: "SQA", label: "marking experience" },
+  { stat: "Qualifications Scotland", label: "marking experience" },
 ] as const;
 
 /**
@@ -129,7 +129,7 @@ export const credibilityStrip = [
 export const heroMosaic = {
   stat: {
     headline: "12 years teaching Chemistry in Scottish classrooms",
-    caption: "…and marking for the SQA",
+    caption: "…and marking for Qualifications Scotland",
   },
   quote: {
     text: "I couldn't have done it without her, that's a fact.",
@@ -146,7 +146,7 @@ export const problem = {
    * survives as prose. The single deletion is "and it's where tutoring makes the
    * biggest difference", which the kicker says better.
    */
-  body: "That gap, between understanding chemistry and answering an SQA question about chemistry, is where most marks are lost. It's also the part that's hardest to fix alone, because it needs someone who knows precisely what a marker is looking for.",
+  body: "That gap, between understanding chemistry and answering a Qualifications Scotland question about chemistry, is where most marks are lost. It's also the part that's hardest to fix alone, because it needs someone who knows precisely what a marker is looking for.",
 
   /**
    * The front of each card states the failure, lifted from the original first
@@ -167,7 +167,7 @@ export const problem = {
       kicker: "Writing the answer",
       title: "They know the reaction, but not the wording.",
       answer:
-        "I've marked for the SQA. Once you've marked hundreds of scripts, you stop guessing what an examiner wants and start knowing.",
+        "I've marked for Qualifications Scotland. Once you've marked hundreds of scripts, you stop guessing what an examiner wants and start knowing.",
     },
     {
       icon: "confidence",
@@ -189,7 +189,7 @@ export const problem = {
 export const levels = [
   {
     name: "National 5 Chemistry",
-    meta: "SQA course · 1-hour lessons",
+    meta: "Qualifications Scotland course · 1-hour lessons",
     description:
       "Building solid foundations in the concepts that everything after this depends on. Ideal for pupils who want to go into Higher feeling steady rather than scrambling.",
     icon: "flask",
@@ -197,15 +197,15 @@ export const levels = [
   },
   {
     name: "Higher Chemistry",
-    meta: "SQA course · 1-hour lessons",
+    meta: "Qualifications Scotland course · 1-hour lessons",
     description:
-      "The step up that catches most pupils out. Focused on applying knowledge to unfamiliar contexts, structuring written answers and getting comfortable with SQA-style questions.",
+      "The step up that catches most pupils out. Focused on applying knowledge to unfamiliar contexts, structuring written answers and getting comfortable with Qualifications Scotland-style questions.",
     icon: "cap",
     accent: "mint",
   },
   {
     name: "Advanced Higher Chemistry",
-    meta: "SQA course · course + project support",
+    meta: "Qualifications Scotland course · course + project support",
     description:
       "Deeper theory, more demanding calculations, and the project. Support across the course and, separately, for the project itself.",
     icon: "award",
@@ -278,7 +278,7 @@ export const howLessonsWork = {
     {
       id: "build",
       title: "We build the understanding, then apply it",
-      body: "I create notes and resources live during the lesson: explanations, worked examples, diagrams and key definitions, all shaped around the way that pupil is thinking about the topic, then take it straight into exam-style SQA questions.",
+      body: "I create notes and resources live during the lesson: explanations, worked examples, diagrams and key definitions, all shaped around the way that pupil is thinking about the topic, then take it straight into exam-style Qualifications Scotland questions.",
     },
     {
       id: "keep",
@@ -293,7 +293,7 @@ export const aboutPreview = {
   credential: { name: "Lisa", headline: "First Class Honours", caption: "Chemistry, University of Glasgow" },
   heading: "Hello, I'm Lisa.",
   paragraph:
-    "I graduated from the University of Glasgow with a First Class Honours degree in Chemistry, then completed my PGDE in secondary teaching. Since then I've spent twelve years teaching Chemistry in schools and thirteen years tutoring pupils one-to-one and in small groups. I've also marked for the SQA, which shapes how I teach more than anything else on my CV, because once you've marked hundreds of scripts, you stop guessing what an examiner wants and start knowing.",
+    "I graduated from the University of Glasgow with a First Class Honours degree in Chemistry, then completed my PGDE in secondary teaching. Since then I've spent twelve years teaching Chemistry in schools and thirteen years tutoring pupils one-to-one and in small groups. I've also marked for Qualifications Scotland, which shapes how I teach more than anything else on my CV, because once you've marked hundreds of scripts, you stop guessing what an examiner wants and start knowing.",
   paragraph2:
     "What I care about most is that pupils feel able to ask the question they think is stupid. Confidence comes first; the marks follow it.",
   cta: { label: "More about my background and approach →", href: routes.about },
@@ -640,7 +640,7 @@ export const aboutPage = {
         note: "Education studied as a subject in its own right, not only practised. That's where a lot of my lesson design comes from.",
       },
       {
-        term: "SQA marking experience",
+        term: "Qualifications Scotland marking experience",
         detail: "The exam board pupils sit",
         note: "Marking shows you exactly how narrow the gap is between an answer that scores and one that doesn't.",
       },
@@ -659,7 +659,7 @@ export const aboutPage = {
     paragraphs: [
       "Chemistry is the only subject I teach, and that's deliberate. It means I know the courses in detail rather than in outline: where National 5 pupils usually come unstuck, why Higher feels like such a jump, which parts of Advanced Higher separate a B from an A. It means when a pupil brings me a question from a 2019 past paper, I recognise it.",
       "I graduated from the University of Glasgow with a First Class Honours degree in Chemistry, then completed my PGDE in secondary teaching and, later, a Master's degree in Education. Twelve years of classroom teaching followed, alongside thirteen years of tutoring, both one-to-one and in small groups.",
-      "I've also had experience marking for the SQA. That's the part that changed how I teach. Marking shows you exactly how narrow the gap often is between an answer that scores and one that doesn't: the missing word, the unstated assumption, the correct chemistry expressed in a way that doesn't quite earn the mark. Once you've seen that from the marker's side, you teach it differently, and pupils stop losing marks they'd already earned.",
+      "I've also had experience marking for Qualifications Scotland (formerly known as SQA). That's the part that changed how I teach. Marking shows you exactly how narrow the gap often is between an answer that scores and one that doesn't: the missing word, the unstated assumption, the correct chemistry expressed in a way that doesn't quite earn the mark. Once you've seen that from the marker's side, you teach it differently, and pupils stop losing marks they'd already earned.",
     ],
     /** Duplicates a sentence from the third paragraph, so it is aria-hidden. */
     pullQuote: "Once you've seen that from the marker's side, you teach it differently.",
@@ -678,11 +678,11 @@ export const aboutPage = {
       },
       {
         title: "Tailored to the pupil, not the timetable",
-        body: "There's no fixed programme. Some pupils need core understanding rebuilt. Others understand the chemistry perfectly and need help applying it to SQA-style questions, tightening their written answers or preparing for finals. The lesson follows the pupil.",
+        body: "There's no fixed programme. Some pupils need core understanding rebuilt. Others understand the chemistry perfectly and need help applying it to Qualifications Scotland-style questions, tightening their written answers or preparing for finals. The lesson follows the pupil.",
       },
       {
         title: "Exam technique, taught explicitly",
-        body: "A large part of what I do is making pupils familiar with the wording, structure and level of detail SQA Chemistry exams expect. I use past paper questions regularly, provide extra practice where it helps, and give feedback that identifies specific things to fix rather than general encouragement.",
+        body: "A large part of what I do is making pupils familiar with the wording, structure and level of detail Qualifications Scotland Chemistry exams expect. I use past paper questions regularly, provide extra practice where it helps, and give feedback that identifies specific things to fix rather than general encouragement.",
       },
       {
         title: "Notes they'll actually use",
@@ -809,91 +809,194 @@ export const contactPage = {
 } as const;
 
 /**
+ * Content blocks for the privacy policy's numbered sections. `flag` is its own
+ * type (not a `p` with bracketed text) so the renderer can give
+ * `[TODO client: …]` gaps a distinct "note to client" treatment via a plain
+ * `switch`, and so a future pass to clear the scaffolding is a mechanical grep
+ * for `type: "flag"` rather than a search through prose for bracket syntax.
+ */
+export type PolicyBlock =
+  | { type: "p"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "rows"; rows: { left: string; right: string }[] }
+  | { type: "flag"; text: string };
+
+export type PolicySection = {
+  id: string;
+  heading: string;
+  /** "card" gives the section a tinted box — used once, for the identity/contact section. */
+  variant?: "card";
+  blocks: PolicyBlock[];
+};
+
+/**
  * ⚠️ SCAFFOLDING, NOT LEGAL COPY. Doc Part 3 item 3.2 is a 🔴 blocker: the
  * enquiry form collects personal data about children (level, learning needs,
  * previous exam results, confidence issues), so a consent checkbox without a
  * backing policy is not adequate under UK GDPR.
  *
- * Every `[TODO client: …]` below is a question only the client can answer. The
- * structure is correct; the facts are missing. This page must be completed
- * before the form goes live.
+ * Every `flag` block below is a `[TODO client: …]` question only the client
+ * can answer. The structure is correct; the facts are missing. This page must
+ * be completed before the form goes live.
  */
 export const privacyPage = {
+  eyebrow: "Legal",
   heading: "Privacy Policy",
   updated: "Last updated: not yet published",
   intro: `This policy explains what happens to the information you send through the enquiry form on this site. ${business.name} is the data controller for that information.`,
   sections: [
     {
+      id: "who-i-am",
       heading: "Who I am",
-      body: [
-        `${business.name} is a sole-trader online tutoring service run by ${business.tutorName}.`,
-        "[TODO client: trading address, or the county/region you're willing to publish. A controller has to be identifiable.]",
-        `You can reach me at ${business.email}.`,
+      variant: "card",
+      blocks: [
+        { type: "p", text: `${business.name} is a sole-trader online tutoring service run by ${business.tutorName}.` },
+        {
+          type: "flag",
+          text: "[TODO client: trading address, or the county/region you're willing to publish. A controller has to be identifiable.]",
+        },
+        { type: "p", text: `You can reach me at ${business.email}.` },
       ],
     },
     {
+      id: "what-i-collect",
       heading: "What I collect",
-      body: [
-        "Only what you type into the enquiry form: your name, your email address, the pupil's level, the type of support wanted, when you'd like to start, preferred lesson times, and anything you choose to write in the free-text boxes.",
-        "Those free-text boxes may include information about a child, for example their confidence, their learning needs or their previous exam results. Please share only what you think is useful for me to know.",
-        "I do not collect payment details through this website.",
+      blocks: [
+        {
+          type: "list",
+          items: [
+            "Your name",
+            "Your email address",
+            "The pupil's level",
+            "The type of support wanted",
+            "When you'd like to start",
+            "Preferred lesson times",
+            "Anything you choose to write in the free-text boxes",
+          ],
+        },
+        {
+          type: "p",
+          text: "Those free-text boxes may include information about a child, for example their confidence, their learning needs or their previous exam results. Please share only what you think is useful for me to know.",
+        },
+        { type: "p", text: "I do not collect payment details through this website." },
       ],
     },
     {
+      id: "why-i-collect-it",
       heading: "Why I collect it, and my lawful basis",
-      body: [
-        "To read your enquiry and reply to it, and to work out whether I have suitable availability. Nothing more.",
-        "The lawful basis is your consent, given by ticking the consent box on the form (UK GDPR Article 6(1)(a)). Where the information concerns a child's health or learning needs, the basis for that specific detail is your explicit consent (Article 9(2)(a)).",
-        "I will not add you to a mailing list or send marketing.",
+      blocks: [
+        {
+          type: "rows",
+          rows: [
+            {
+              left: "Reading your enquiry and replying, including whether I have suitable availability",
+              right: "Consent — Article 6(1)(a)",
+            },
+            {
+              left: "Any detail about a child's health, learning needs or confidence",
+              right: "Explicit consent — Article 9(2)(a)",
+            },
+          ],
+        },
+        { type: "p", text: "I will not add you to a mailing list or send marketing." },
       ],
     },
     {
+      id: "who-it-is-shared-with",
       heading: "Who it is shared with",
-      body: [
-        "I do not sell your information, and I do not share it with anyone for their own purposes.",
-        "The enquiry form is processed by Web3Forms, which transmits what you submit to my inbox by email and does not otherwise retain or use it.",
-        "The form also uses hCaptcha (Intuition Machines, Inc.) to tell human visitors from automated spam. hCaptcha may process a small amount of technical data from your browser to make that judgement.",
-        "[TODO client: name the email provider that will hold the enquiry once it is delivered, e.g. Google Workspace, Microsoft 365.]",
+      blocks: [
+        { type: "p", text: "I do not sell your information, and I do not share it with anyone for their own purposes." },
+        {
+          type: "p",
+          text: "The enquiry form is processed by Web3Forms, which transmits what you submit to my inbox by email and does not otherwise retain or use it.",
+        },
+        {
+          type: "p",
+          text: "The form also uses hCaptcha (Intuition Machines, Inc.) to tell human visitors from automated spam. hCaptcha may process a small amount of technical data from your browser to make that judgement.",
+        },
+        {
+          type: "flag",
+          text: "[TODO client: name the email provider that will hold the enquiry once it is delivered, e.g. Google Workspace, Microsoft 365.]",
+        },
       ],
     },
     {
+      id: "how-long-its-kept",
       heading: "How long it is kept",
-      body: [
-        "[TODO client: how long do you keep enquiries that don't become lessons, and how long do you keep records for pupils you do teach? A common answer is 12 months for unsuccessful enquiries, and for the duration of tutoring plus a set period afterwards.]",
+      blocks: [
+        {
+          type: "flag",
+          text: "[TODO client: how long do you keep enquiries that don't become lessons, and how long do you keep records for pupils you do teach? A common answer is 12 months for unsuccessful enquiries, and for the duration of tutoring plus a set period afterwards.]",
+        },
       ],
     },
     {
+      id: "information-about-children",
       heading: "Information about children",
-      body: [
-        "Enquiries are normally made by a parent or guardian. If you are under 18 and enquiring for yourself, please ask a parent or guardian to do it with you.",
-        "Information about a pupil is used only to prepare for and deliver their lessons.",
+      blocks: [
+        {
+          type: "p",
+          text: "Enquiries are normally made by a parent or guardian. If you are under 18 and enquiring for yourself, please ask a parent or guardian to do it with you.",
+        },
+        { type: "p", text: "Information about a pupil is used only to prepare for and deliver their lessons." },
       ],
     },
     {
+      id: "your-rights",
       heading: "Your rights",
-      body: [
-        "You can ask me to give you a copy of the information I hold about you, correct it, delete it, restrict what I do with it, or object to my using it. You can also ask for it in a portable format.",
-        "Because I rely on your consent, you can withdraw that consent at any time. That won't affect anything done before you withdrew it.",
-        `[TODO client: confirm the route for these requests; ${business.email} is assumed.]`,
+      blocks: [
+        {
+          type: "list",
+          items: [
+            "A copy of the information I hold about you",
+            "Correction of it",
+            "Deletion of it",
+            "Restriction of what I do with it",
+            "Objection to my using it",
+            "It in a portable format",
+          ],
+        },
+        {
+          type: "p",
+          text: "Because I rely on your consent, you can withdraw that consent at any time. That won't affect anything done before you withdrew it.",
+        },
+        { type: "flag", text: `[TODO client: confirm the route for these requests; ${business.email} is assumed.]` },
       ],
     },
     {
+      id: "cookies-and-analytics",
       heading: "Cookies and analytics",
-      body: [
-        "This site runs no analytics or advertising tracking. Nothing here follows you around the web.",
-        "The one exception is the contact form: it uses hCaptcha to tell human visitors from automated spam, which may set a cookie and collect device and browser signals for that purpose only. It only runs on the contact page, and only when you use the form.",
-        "[TODO client: this must be re-checked before every release: adding analytics, embedded video or another third-party widget beyond hCaptcha would make the first line untrue.]",
+      blocks: [
+        { type: "p", text: "This site runs no analytics or advertising tracking. Nothing here follows you around the web." },
+        {
+          type: "p",
+          text: "The one exception is the contact form: it uses hCaptcha to tell human visitors from automated spam, which may set a cookie and collect device and browser signals for that purpose only. It only runs on the contact page, and only when you use the form.",
+        },
+        {
+          type: "flag",
+          text: "[TODO client: this must be re-checked before every release: adding analytics, embedded video or another third-party widget beyond hCaptcha would make the first line untrue.]",
+        },
       ],
     },
     {
+      id: "complaints",
       heading: "Complaints",
-      body: [
-        "If you think I've handled your information badly, please tell me first and I'll try to put it right.",
-        "You also have the right to complain to the Information Commissioner's Office, the UK's data protection regulator, at ico.org.uk.",
+      blocks: [
+        { type: "p", text: "If you think I've handled your information badly, please tell me first and I'll try to put it right." },
+        {
+          type: "p",
+          text: "You also have the right to complain to the Information Commissioner's Office, the UK's data protection regulator, at ico.org.uk.",
+        },
       ],
     },
   ],
-} as const;
+} satisfies {
+  eyebrow: string;
+  heading: string;
+  updated: string;
+  intro: string;
+  sections: PolicySection[];
+};
 
 /**
  * Chemistry Tutoring, first pass. The full page (levels, how lessons work,
@@ -930,7 +1033,7 @@ export const tutoringPage = {
       },
       {
         name: "Higher Chemistry",
-        body: "Higher is the level most pupils find hardest, and it's rarely because the content is impossible. It's because the questions stop testing recall and start testing application: unfamiliar contexts, longer written answers, more marks riding on precision. Lessons focus on applying knowledge confidently, structuring written responses and building fluency with SQA-style questions.",
+        body: "Higher is the level most pupils find hardest, and it's rarely because the content is impossible. It's because the questions stop testing recall and start testing application: unfamiliar contexts, longer written answers, more marks riding on precision. Lessons focus on applying knowledge confidently, structuring written responses and building fluency with Qualifications Scotland-style questions.",
       },
       {
         name: "Advanced Higher Chemistry",
@@ -939,7 +1042,7 @@ export const tutoringPage = {
       },
       {
         name: "BGE Science",
-        body: "For younger pupils who need to build confidence in the fundamentals before National 5. Availability depends on the pupil's needs and my current timetable, worth asking.",
+        body: "For younger pupils who need to build confidence in the fundamentals before National 5. Availability depends on my current timetable, please enquire for availability.",
       },
     ],
   },
@@ -951,7 +1054,7 @@ export const tutoringPage = {
     intro: "The balance shifts depending on the pupil's course, their confidence and what's coming up in their calendar.",
     items: [
       "Strengthening understanding of key Chemistry concepts",
-      "Working through SQA-style questions",
+      "Working through Qualifications Scotland-style questions",
       "Improving answer structure and use of correct terminology",
       "Identifying the mistakes that come up again and again",
       "Building confidence ahead of assessments and exams",
@@ -1045,7 +1148,7 @@ export const tutoringPage = {
         includes: [
           "A full hour of 1:1 teaching each week",
           "Key concepts rebuilt, not just revised",
-          "SQA-style questions worked through together",
+          "Qualifications Scotland-style questions worked through together",
           "Answer structure, terminology and calculations",
         ],
       },
