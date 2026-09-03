@@ -25,7 +25,7 @@ export const SUPPORT_TYPES = [
 export const START_TIMES = [
   "As soon as possible",
   "Within the next few weeks",
-  "For the 2026/27 academic year",
+  "For the next academic year",
   "Closer to prelims",
   "Closer to exams",
   "Not sure yet",

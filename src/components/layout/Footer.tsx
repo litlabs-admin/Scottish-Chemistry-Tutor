@@ -85,7 +85,7 @@ export default function Footer() {
                 Online 1:1 lessons, Scotland-wide
               </p>
               <p className="font-body text-[15px] font-medium text-[var(--color-ink-muted)]">
-                Enquiries open for 2026/27
+                Enquiries welcome
               </p>
               <div className="flex items-center gap-4 pt-1">
                 {socialLinks.map((social) => {

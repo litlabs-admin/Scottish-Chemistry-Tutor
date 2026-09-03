@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { meta } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 import PrivacyHero from "@/components/sections/privacy/PrivacyHero";
 import PolicyContent from "@/components/sections/privacy/PolicyContent";
 
@@ -10,10 +10,7 @@ import PolicyContent from "@/components/sections/privacy/PolicyContent";
  * explicit `flag` blocks for `[TODO client: …]` gaps, not finished legal copy
  * — see the block comment on `privacyPage` in content.ts.
  */
-export const metadata: Metadata = {
-  title: meta.privacy.title,
-  description: meta.privacy.description,
-};
+export const metadata: Metadata = pageMetadata("privacy", "/privacy");
 
 export default function Privacy() {
   return (

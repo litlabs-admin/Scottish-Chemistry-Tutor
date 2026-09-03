@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { meta } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -29,13 +29,13 @@ const cabinetGrotesk = localFont({
  * titles are inconsistent about the brand suffix (About and Contact carry it,
  * Chemistry Tutoring doesn't), so a template would double-suffix two of four.
  *
- * ⚠️ Confirm the production domain before launch — `metadataBase` resolves every
- * relative OG/canonical URL.
+ * `metadataBase` is the live domain, confirmed against the deployed site. Every
+ * relative canonical and the file-convention OG/Twitter images resolve against
+ * it, so a wrong value here silently breaks link previews rather than erroring.
  */
 export const metadata: Metadata = {
   metadataBase: new URL("https://scottishchemistrytutor.co.uk"),
-  title: meta.home.title,
-  description: meta.home.description,
+  ...pageMetadata("home", "/"),
 };
 
 /**

@@ -8,7 +8,7 @@ import AboutPreview from "@/components/sections/AboutPreview";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
 import CTA from "@/components/sections/CTA";
-import { meta } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 /**
  * Background alternates so no two filled bands touch:
@@ -26,10 +26,7 @@ import { meta } from "@/lib/content";
  *
  * Header, <main> and Footer live in `app/layout.tsx` and wrap every route.
  */
-export const metadata: Metadata = {
-  title: meta.home.title,
-  description: meta.home.description,
-};
+export const metadata: Metadata = pageMetadata("home", "/");
 
 export default function Home() {
   return (

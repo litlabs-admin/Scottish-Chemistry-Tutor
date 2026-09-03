@@ -7,7 +7,8 @@ import ProjectSupport from "@/components/sections/tutoring/ProjectSupport";
 import Pricing from "@/components/sections/tutoring/Pricing";
 import TutoringFaqs from "@/components/sections/tutoring/TutoringFaqs";
 import CTA from "@/components/sections/CTA";
-import { meta, tutoringPage } from "@/lib/content";
+import { tutoringPage } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 /**
  * The full page: hero → who I support → inside a lesson → what we work on →
@@ -32,10 +33,7 @@ import { meta, tutoringPage } from "@/lib/content";
  * links — footer, homepage CTAs, the hero's own "Jump to pricing" — just
  * without a bar following the reader down the page.
  */
-export const metadata: Metadata = {
-  title: meta.tutoring.title,
-  description: meta.tutoring.description,
-};
+export const metadata: Metadata = pageMetadata("tutoring", "/chemistry-tutoring");
 
 export default function ChemistryTutoring() {
   return (

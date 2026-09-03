@@ -4,7 +4,8 @@ import AboutStory from "@/components/sections/about/AboutStory";
 import Approach from "@/components/sections/about/Approach";
 import Testimonials from "@/components/sections/Testimonials";
 import CTA from "@/components/sections/CTA";
-import { meta, aboutPage } from "@/lib/content";
+import { aboutPage } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 /**
  * The page a hesitant parent reads before filling in the form, so it runs
@@ -20,10 +21,7 @@ import { meta, aboutPage } from "@/lib/content";
  * Testimonials — this comment used to claim Testimonials was white, which it has
  * not been for some time.
  */
-export const metadata: Metadata = {
-  title: meta.about.title,
-  description: meta.about.description,
-};
+export const metadata: Metadata = pageMetadata("about", "/about");
 
 export default function About() {
   return (

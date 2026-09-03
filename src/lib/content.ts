@@ -58,7 +58,7 @@ export const meta = {
   home: {
     title: "Scottish Chemistry Tutor | Online National 5, Higher & Advanced Higher Chemistry",
     description:
-      "Specialist online 1:1 Chemistry tutoring for Scottish pupils. Taught by a Chemistry teacher with 12 years' classroom experience and Qualifications Scotland marking experience. Now taking enquiries for 2026/27.",
+      "Specialist online 1:1 Chemistry tutoring for Scottish pupils. Taught by a Chemistry teacher with 12 years' classroom experience and Qualifications Scotland marking experience.",
   },
   about: {
     title: "About Lisa | Scottish Chemistry Tutor",
@@ -68,12 +68,12 @@ export const meta = {
   tutoring: {
     title: "Chemistry Tutoring | National 5, Higher & Advanced Higher | Online 1:1",
     description:
-      "Online 1:1 Chemistry tutoring for Scottish pupils. National 5, Higher and Advanced Higher, plus Advanced Higher project support. £45/hour. Now taking 2026/27 enquiries.",
+      "Online 1:1 Chemistry tutoring for Scottish pupils. National 5, Higher and Advanced Higher, plus Advanced Higher project support. £45/hour. Get in touch to ask about availability.",
   },
   contact: {
     title: "Contact | Scottish Chemistry Tutor",
     description:
-      "Enquire about online Chemistry tutoring for National 5, Higher and Advanced Higher. Now welcoming enquiries for the 2026/27 academic year.",
+      "Enquire about online Chemistry tutoring for National 5, Higher and Advanced Higher. Tell me the pupil's level and preferred lesson times and I'll come back to you.",
   },
   privacy: {
     title: "Privacy Policy | Scottish Chemistry Tutor",
@@ -97,7 +97,7 @@ export const footerExplore = [
 ] as const;
 
 export const hero = {
-  eyebrow: "Now taking enquiries for 2026/27",
+  eyebrow: "Specialist online Chemistry tuition, Scotland-wide",
   title: [
     "Chemistry, taught by someone who",
     "knows exactly how it's marked.",
@@ -567,7 +567,7 @@ export const faqs = [
   {
     question: "Are you taking on new pupils?",
     answer:
-      "I'm currently welcoming enquiries for the 2026/27 academic year. Availability varies by level and preferred lesson time.",
+      "Availability varies by level and preferred lesson time, and it changes through the year. It's always worth asking what's open.",
   },
 ] as const;
 
@@ -713,7 +713,7 @@ export const contactPage = {
   hero: {
     heading: "Get in touch.",
     subtitle:
-      "I'm currently welcoming enquiries for the 2026/27 academic year, for regular Chemistry tutoring and for Advanced Higher project support.",
+      "Enquiries are welcome for regular Chemistry tutoring and for Advanced Higher project support.",
   },
 
   beforeYouWrite: {
@@ -790,7 +790,7 @@ export const contactPage = {
     {
       question: "Are you taking on new pupils?",
       answer:
-        "I'm currently welcoming enquiries for the 2026/27 academic year. Availability varies depending on the pupil's level, preferred lesson time and my current timetable.",
+        "Availability varies depending on the pupil's level, preferred lesson time and my current timetable. It's always worth asking what's open.",
     },
     {
       question: "How much do lessons cost?",
@@ -1279,9 +1279,9 @@ export const tutoringPage = {
         },
         {
           question: "Are you currently accepting new pupils?",
-          // The 2026/27 sentence this used to open with is the CTA's first line,
-          // and the CTA is the very next thing on the page. What's left is the
-          // part the CTA doesn't say: availability isn't uniform, so ask.
+          // Opened with a sentence about taking enquiries for the year; that job
+          // belongs to the CTA, which is the very next thing on the page. What's
+          // left is the part the CTA doesn't say: availability isn't uniform, so ask.
           answer:
             "Availability varies depending on the pupil's level, preferred lesson time and my current timetable, and after-school slots go first. It's always worth asking what's open.",
         },
@@ -1297,13 +1297,13 @@ export const tutoringPage = {
 
   cta: {
     heading: "Ready to get started?",
-    body: "I'm now welcoming enquiries for the 2026/27 academic year. Include the pupil's current level, what they'd like support with and any preferred lesson times, and I'll get back to you.",
+    body: "Include the pupil's current level, what they'd like support with and any preferred lesson times, and I'll get back to you.",
     primaryCta: { label: "Enquire now", href: routes.contact },
   },
 } as const;
 
 export const cta = {
-  heading: "Now taking enquiries for 2026/27.",
-  body: "Places are limited by the number of hours in a week, and popular after-school slots go first. If you'd like to talk about lessons for the coming year, get in touch and tell me the pupil's level, what they're finding difficult and when they'd ideally like lessons, and I'll come back to you.",
-  primaryCta: { label: "Ask about 2026/27 availability", href: routes.contact },
+  heading: "Thinking about Chemistry tutoring?",
+  body: "Places are limited by the number of hours in a week, and popular after-school slots go first. If you'd like to talk about lessons, get in touch and tell me the pupil's level, what they're finding difficult and when they'd ideally like lessons, and I'll come back to you.",
+  primaryCta: { label: "Ask about availability", href: routes.contact },
 } as const;

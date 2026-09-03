@@ -5,12 +5,9 @@ import BeforeYouWrite from "@/components/sections/contact/BeforeYouWrite";
 import EnquiryForm from "@/components/sections/contact/EnquiryForm";
 import ContactRail from "@/components/sections/contact/ContactRail";
 import ContactFaqs from "@/components/sections/contact/ContactFaqs";
-import { meta } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: meta.contact.title,
-  description: meta.contact.description,
-};
+export const metadata: Metadata = pageMetadata("contact", "/contact");
 
 /**
  * The form is the page. No closing `<CTA />` band — a second primary action
