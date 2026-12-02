@@ -12,8 +12,14 @@ export const business = {
    * enquiry error state and the privacy policy — all driven off this one value.
    */
   email: "lisa@scottishchemistrytutor.co.uk",
-  priceWeekly: "£45",
-  priceProjectSupport: "£50",
+  /**
+   * Hourly rates for new enquiries. National 5, Higher and Advanced Higher all
+   * share `priceWeekly`; project support is priced separately. Every price on
+   * the site — page copy, cards, FAQs, meta descriptions — reads from these two
+   * values, so a rate change is a two-line edit here.
+   */
+  priceWeekly: "£50",
+  priceProjectSupport: "£60",
 } as const;
 
 export const socialLinks = [
@@ -29,6 +35,7 @@ export const routes = {
   home: "/",
   about: "/about",
   tutoring: "/chemistry-tutoring",
+  pricing: "/pricing",
   contact: "/contact",
   privacy: "/privacy",
 } as const;
@@ -43,6 +50,7 @@ export const navLinks = [
   { label: "Home", href: routes.home },
   { label: "About", href: routes.about },
   { label: "Chemistry Tutoring", href: routes.tutoring },
+  { label: "Pricing", href: routes.pricing },
   { label: "Contact", href: routes.contact },
 ] as const;
 
@@ -68,7 +76,11 @@ export const meta = {
   tutoring: {
     title: "Chemistry Tutoring | National 5, Higher & Advanced Higher | Online 1:1",
     description:
-      "Online 1:1 Chemistry tutoring for Scottish pupils. National 5, Higher and Advanced Higher, plus Advanced Higher project support. £45/hour. Get in touch to ask about availability.",
+      `Online 1:1 Chemistry tutoring for Scottish pupils. National 5, Higher and Advanced Higher, plus Advanced Higher project support. ${business.priceWeekly}/hour. Get in touch to ask about availability.`,
+  },
+  pricing: {
+    title: "Pricing | Online Chemistry Tutoring in Scotland | Scottish Chemistry Tutor",
+    description: `National 5, Higher and Advanced Higher Chemistry lessons are ${business.priceWeekly}/hour, and Advanced Higher project support is ${business.priceProjectSupport}/hour. Online 1:1, paid after each lesson, nothing upfront.`,
   },
   contact: {
     title: "Contact | Scottish Chemistry Tutor",
@@ -91,7 +103,7 @@ export const meta = {
 export const footerExplore = [
   { label: "How lessons work", href: `${routes.tutoring}#how-lessons-work` },
   { label: "Advanced Higher project support", href: `${routes.tutoring}#project-support` },
-  { label: "Pricing", href: `${routes.tutoring}#pricing` },
+  { label: "Lesson rates by level", href: `${routes.pricing}#rates` },
   { label: "FAQs", href: `${routes.tutoring}#faqs` },
   { label: "Reviews", href: `${routes.about}#testimonials` },
 ] as const;
@@ -553,7 +565,7 @@ export const faqs = [
   },
   {
     question: "How much do lessons cost?",
-    answer: `Regular weekly Chemistry tutoring is ${business.priceWeekly} per hour. Advanced Higher project support is ${business.priceProjectSupport} per hour.`,
+    answer: `National 5, Higher and Advanced Higher lessons are ${business.priceWeekly} per hour. Advanced Higher project support is ${business.priceProjectSupport} per hour.`,
   },
   {
     question: "Are lessons online only?",
@@ -745,6 +757,7 @@ export const contactPage = {
       needs: "What they need",
     },
     optionalHint: "Optional, but helpful.",
+    mobileHint: "For a faster response, provide a mobile contact number.",
     // ⚠️ Doc §3.1 (🔴 blocking): the source brief writes the checkbox text
     // against "Scotland Chemistry Tutor" (business.legalName), while the live
     // site's name/logo/domain all say "Scottish Chemistry Tutor" (business.name).
@@ -794,7 +807,7 @@ export const contactPage = {
     },
     {
       question: "How much do lessons cost?",
-      answer: `${business.priceWeekly} per hour for regular weekly tutoring; ${business.priceProjectSupport} per hour for Advanced Higher project support.`,
+      answer: `National 5, Higher and Advanced Higher lessons are ${business.priceWeekly} per hour. Advanced Higher project support is ${business.priceProjectSupport} per hour.`,
     },
     {
       question: "How does payment work?",
@@ -867,6 +880,7 @@ export const privacyPage = {
           items: [
             "Your name",
             "Your email address",
+            "Your mobile number, if you choose to give one",
             "The pupil's level",
             "The type of support wanted",
             "When you'd like to start",
@@ -1299,6 +1313,141 @@ export const tutoringPage = {
     heading: "Ready to get started?",
     body: "Include the pupil's current level, what they'd like support with and any preferred lesson times, and I'll get back to you.",
     primaryCta: { label: "Enquire now", href: routes.contact },
+  },
+} as const;
+
+/**
+ * The Pricing page. Everything a parent wants settled about cost, on one page
+ * that the header links to directly.
+ *
+ * It overlaps `tutoringPage.pricing` deliberately, and only where it's the
+ * same object: the plan cards and practical terms are rendered from that
+ * block by the same `Pricing` component, not copied here, so the two pages
+ * can't drift. What this block adds is what the tutoring page doesn't carry:
+ * the rate for each level, what the hour includes, and pricing-specific FAQs.
+ *
+ * Every figure reads from `business.*`, and every sentence restates something
+ * already on the site (no packages, nothing upfront, payment terms, revision
+ * by arrangement, the Google Drive notes). Nothing here may make a new promise
+ * on the client's behalf: in particular, nothing says what is or isn't
+ * "included in the price", because the client has never said.
+ */
+export const pricingPage = {
+  hero: {
+    eyebrow: "Pricing · Online 1:1",
+    subtitle:
+      "One hourly rate for National 5, Higher and Advanced Higher, paid after each lesson. No packages and nothing upfront.",
+    primaryCta: { label: "Enquire about lessons", href: routes.contact },
+    secondaryCta: { label: "See rates by level", href: "#rates" },
+    microLine: "Online 1:1 · Usually 1 hour · Paid after each lesson",
+  },
+
+  rates: {
+    eyebrow: "Lesson rates",
+    intro:
+      "Every level is taught online, one-to-one, usually for an hour at a time. The rate is the same whichever course the pupil is taking.",
+    /**
+     * `price` is the figure, `period` the muted suffix, split exactly as the
+     * `Pricing` cards split them. A row with `period: null` isn't quoting a
+     * number, so it's set smaller. Identical key sets on every row for the
+     * same `as const` reason given on `tutoringPage.pricing.cards`.
+     */
+    rows: [
+      {
+        name: "National 5 Chemistry",
+        detail: "Secure foundations, confident calculations and reading questions properly.",
+        price: business.priceWeekly,
+        period: "/ hour",
+        link: null,
+      },
+      {
+        name: "Higher Chemistry",
+        detail: "Applying knowledge to unfamiliar contexts and structuring written answers.",
+        price: business.priceWeekly,
+        period: "/ hour",
+        link: null,
+      },
+      {
+        name: "Advanced Higher Chemistry",
+        detail: "Support with the taught course throughout the year.",
+        price: business.priceWeekly,
+        period: "/ hour",
+        link: null,
+      },
+      {
+        name: "Advanced Higher project support",
+        detail: "Focused sessions on the project, booked whenever they're needed.",
+        price: business.priceProjectSupport,
+        period: "/ hour",
+        link: { label: "How project support works →", href: `${routes.tutoring}#project-support` },
+      },
+      {
+        name: "Revision and exam preparation",
+        detail: "Short-term support in the run-up to prelims and final exams.",
+        price: "By arrangement",
+        period: null,
+        link: null,
+      },
+    ],
+    notes: [
+      "Rates shown apply to new enquiries.",
+      "BGE Science support may also be available, depending on my timetable. Just ask when you get in touch.",
+    ],
+  },
+
+  /** Props for the reused `Pricing` section, so it introduces itself as the booking options here. */
+  options: {
+    id: "options",
+    eyebrow: "Ways to book",
+    subtitle:
+      "Regular weekly tutoring is the main service through the academic year. Project support is booked whenever it's needed, and revision sessions depend on availability.",
+  },
+
+  /**
+   * What a lesson involves, every line restated from elsewhere on the site.
+   * Deliberately not framed as "what the price includes": the client has never
+   * said anything about extra charges, so the page doesn't either.
+   */
+  included: {
+    eyebrow: "Every lesson",
+    intro: "The balance shifts depending on the pupil's course, their confidence and what's coming up in their calendar.",
+    items: [
+      "A full hour of 1:1 teaching online",
+      "Tailored notes, diagrams and worked examples, saved as PDFs to the pupil's Google Drive",
+      "Qualifications Scotland-style questions worked through together",
+      "Targeted practice between sessions, where it genuinely helps",
+      "Taught by an experienced Chemistry teacher and Qualifications Scotland marker with enhanced PVG membership",
+    ],
+  },
+
+  /**
+   * Payment and cancellations are deliberately absent: the practical-details
+   * panel in the `Pricing` section above already states both, and an FAQ
+   * earns its place by answering something the page hasn't (see the note on
+   * `tutoringPage.faqGroups`).
+   */
+  faqs: [
+    {
+      question: "Is the price the same for every level?",
+      answer: `Yes. National 5, Higher and Advanced Higher lessons are all ${business.priceWeekly} per hour. Advanced Higher project support is ${business.priceProjectSupport} per hour.`,
+    },
+    {
+      question: "Do I need to buy a block of lessons?",
+      answer:
+        "No. There are no packages and nothing to pay upfront. Payment is usually made after each lesson, and monthly invoicing can be arranged if you'd prefer.",
+    },
+    {
+      question: "How much does revision support cost?",
+      answer:
+        "Revision and exam preparation is by arrangement. Short-term sessions may be available closer to prelims and exams, depending on availability, so it's worth asking early.",
+    },
+  ],
+
+  cta: {
+    heading: "Ready to get started?",
+    body: "Tell me the pupil's level, what they'd like help with and any preferred lesson times, and I'll come back to you with an honest answer on availability.",
+    primaryCta: { label: "Enquire now", href: routes.contact },
+    secondaryCta: { label: "How lessons work", href: `${routes.tutoring}#how-lessons-work` },
   },
 } as const;
 

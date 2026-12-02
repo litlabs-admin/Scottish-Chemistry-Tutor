@@ -3,7 +3,7 @@
 import { useActionState, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import Button from "@/components/ui/Button";
-import { TextInput, Textarea, Select, Checkbox } from "@/components/ui/FormField";
+import { TextInput, Textarea, Select, Checkbox, PhoneInput } from "@/components/ui/FormField";
 import HCaptchaField from "@/components/ui/HCaptchaField";
 import { reveal } from "@/lib/motion";
 import { contactPage, business } from "@/lib/content";
@@ -13,6 +13,8 @@ import {
   START_TIMES,
   HONEYPOT_FIELD,
   FIELD_LABELS,
+  MOBILE_COUNTRIES,
+  DEFAULT_MOBILE_COUNTRY,
   initialEnquiryState,
   validateField,
   type EnquiryField,
@@ -34,6 +36,8 @@ export default function EnquiryForm() {
   const [state, formAction, pending] = useActionState(submitEnquiry, initialEnquiryState);
   const [clientErrors, setClientErrors] = useState<EnquiryErrors>({});
   const [dismissed, setDismissed] = useState<Set<EnquiryField>>(new Set());
+  const [mobileCountry, setMobileCountry] = useState<string>(DEFAULT_MOBILE_COUNTRY);
+  const mobileRef = useRef<HTMLInputElement>(null);
 
   const summaryRef = useRef<HTMLDivElement>(null);
   const successHeadingRef = useRef<HTMLHeadingElement>(null);
@@ -46,6 +50,17 @@ export default function EnquiryForm() {
       successHeadingRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }, [state]);
+
+  // After a failed submit the form re-renders from `serverValues`; the country
+  // is the one controlled field, so it's carried over here, during render, the
+  // same way Header resets its drawer on navigation.
+  const [lastState, setLastState] = useState(state);
+  if (lastState !== state) {
+    setLastState(state);
+    if ((state.status === "invalid" || state.status === "error") && state.values.mobileCountry) {
+      setMobileCountry(state.values.mobileCountry);
+    }
+  }
 
   if (state.status === "success") {
     return <EnquirySuccess name={state.name} ref={successHeadingRef} />;
@@ -60,7 +75,7 @@ export default function EnquiryForm() {
   }
 
   function handleBlur(field: EnquiryField, value: string | boolean) {
-    const message = validateField(field, value);
+    const message = validateField(field, value, { mobileCountry });
     setClientErrors((prev) => ({ ...prev, [field]: message }));
   }
 
@@ -71,8 +86,18 @@ export default function EnquiryForm() {
     // Live-clear once an error is already showing, rather than making the user
     // wait for the next blur to see it go away.
     if (clientErrors[field] || serverErrors[field]) {
-      const message = validateField(field, value);
+      const message = validateField(field, value, { mobileCountry });
       setClientErrors((prev) => ({ ...prev, [field]: message }));
+    }
+  }
+
+  /** A number that was wrong for the old country may be right for the new one, and vice versa. */
+  function handleMobileCountryChange(iso: string) {
+    setMobileCountry(iso);
+    const number = mobileRef.current?.value ?? "";
+    if (number.trim()) {
+      setDismissed((prev) => new Set(prev).add("mobile"));
+      setClientErrors((prev) => ({ ...prev, mobile: validateField("mobile", number, { mobileCountry: iso }) }));
     }
   }
 
@@ -165,6 +190,24 @@ export default function EnquiryForm() {
           onChange={(e) => handleChange("email", e.target.value)}
         />
 
+        <PhoneInput
+          ref={mobileRef}
+          id="field-mobile"
+          name="mobile"
+          countryName="mobileCountry"
+          country={mobileCountry}
+          countries={MOBILE_COUNTRIES}
+          onCountryChange={handleMobileCountryChange}
+          label={FIELD_LABELS.mobile}
+          placeholder={mobileCountry === "GB" ? "07700 900123" : "Mobile number"}
+          hint={contactPage.form.mobileHint}
+          optional
+          defaultValue={serverValues?.mobile}
+          error={errorFor("mobile") ?? errorFor("mobileCountry")}
+          onBlur={(e) => handleBlur("mobile", e.target.value)}
+          onChange={(e) => handleChange("mobile", e.target.value)}
+        />
+
         <Select
           id="field-level"
           name="level"
@@ -174,8 +217,10 @@ export default function EnquiryForm() {
           options={PUPIL_LEVELS}
           defaultValue={serverValues?.level}
           error={errorFor("level")}
-          onBlur={(e) => handleBlur("level", e.target.value)}
-          onChange={(e) => handleChange("level", e.target.value)}
+          onChange={(value) => {
+            handleChange("level", value);
+            handleBlur("level", value);
+          }}
         />
 
         <Select
@@ -187,8 +232,10 @@ export default function EnquiryForm() {
           options={SUPPORT_TYPES}
           defaultValue={serverValues?.supportType}
           error={errorFor("supportType")}
-          onBlur={(e) => handleBlur("supportType", e.target.value)}
-          onChange={(e) => handleChange("supportType", e.target.value)}
+          onChange={(value) => {
+            handleChange("supportType", value);
+            handleBlur("supportType", value);
+          }}
         />
       </fieldset>
 
@@ -229,8 +276,10 @@ export default function EnquiryForm() {
           options={START_TIMES}
           defaultValue={serverValues?.startWhen}
           error={errorFor("startWhen")}
-          onBlur={(e) => handleBlur("startWhen", e.target.value)}
-          onChange={(e) => handleChange("startWhen", e.target.value)}
+          onChange={(value) => {
+            handleChange("startWhen", value);
+            handleBlur("startWhen", value);
+          }}
         />
 
         <Textarea

@@ -1,7 +1,9 @@
-import type { InputHTMLAttributes, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+import Dropdown from "@/components/ui/Dropdown";
+import CountryCodePicker, { type CountryOption } from "@/components/ui/CountryCodePicker";
 
 /**
- * Four primitives — TextInput, Textarea, Select, Checkbox — each rendering a
+ * Five primitives — TextInput, Textarea, Select, Checkbox, PhoneInput — each rendering a
  * complete row: a real `<label>`, an "Optional" tag when asked for (doc line
  * 971: mark optional fields as optional, never mark required ones as required),
  * a hint, and an error wired through `aria-describedby` + `aria-invalid` so
@@ -31,7 +33,7 @@ function FieldChrome({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline justify-between gap-3">
-        <label htmlFor={id} className="font-heading text-[15px] font-bold text-[var(--color-ink)]">
+        <label id={`${id}-label`} htmlFor={id} className="font-heading text-[15px] font-bold text-[var(--color-ink)]">
           {label}
         </label>
         {optional && (
@@ -116,38 +118,46 @@ export function Textarea({
   );
 }
 
+/**
+ * Same props as before minus the native event handlers: the control is now the
+ * site's `Dropdown`, so `onChange` receives the chosen value directly. The
+ * native `<select>` it replaced opened an OS-drawn list (grey box, system-blue
+ * highlight) that looked nothing like the rest of the form.
+ *
+ * Labelled by the field label *and* its current value, so a screen reader
+ * hears "Pupil's level, Higher Chemistry" rather than just the label.
+ */
 export function Select({
   id,
   label,
   optional,
   hint,
   error,
+  name,
   placeholder,
   options,
   defaultValue,
-  ...rest
-}: BaseFieldProps &
-  SelectHTMLAttributes<HTMLSelectElement> & {
-    placeholder: string;
-    options: readonly string[];
-  }) {
+  onChange,
+}: BaseFieldProps & {
+  name: string;
+  placeholder: string;
+  options: readonly string[];
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+}) {
   return (
     <FieldChrome id={id} label={label} optional={optional} hint={hint} error={error}>
-      <select
+      <Dropdown
         id={id}
-        className={`${controlBase} appearance-none bg-[url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 20 20%27 fill=%27%235a5862%27%3E%3Cpath fill-rule=%27evenodd%27 d=%27M5.23 7.21a.75.75 0 011.06.02L10 11.293l3.71-4.06a.75.75 0 111.08 1.04l-4.24 4.65a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z%27 clip-rule=%27evenodd%27/%3E%3C/svg%3E')] bg-[right_1rem_center] bg-no-repeat pr-10`}
-        aria-invalid={!!error}
-        aria-describedby={describedBy(id, hint, error)}
+        name={name}
         defaultValue={defaultValue ?? ""}
-        {...rest}
-      >
-        <option value="">{placeholder}</option>
-        {options.map((opt) => (
-          <option key={opt} value={opt}>
-            {opt}
-          </option>
-        ))}
-      </select>
+        placeholder={placeholder}
+        options={options.map((o) => ({ value: o, label: o }))}
+        onChange={onChange}
+        invalid={!!error}
+        ariaLabelledBy={`${id}-label ${id}-value`}
+        ariaDescribedBy={describedBy(id, hint, error)}
+      />
     </FieldChrome>
   );
 }
@@ -183,5 +193,59 @@ export function Checkbox({
         </p>
       )}
     </div>
+  );
+}
+
+/**
+ * Country code + number on one row, sharing the same chrome (label, Optional
+ * tag, hint, error) as every other field. The code is the site's `Dropdown`
+ * (searchable, with flags) via `CountryCodePicker`; its panel hangs from this
+ * row, which is why the row is `relative`.
+ *
+ * The country is controlled (`country` + `onCountryChange`) because the form
+ * needs it to validate the number on blur; the number itself stays
+ * uncontrolled like every other field here.
+ */
+export function PhoneInput({
+  id,
+  label,
+  optional,
+  hint,
+  error,
+  countryName,
+  country,
+  countries,
+  onCountryChange,
+  ...rest
+}: BaseFieldProps &
+  Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & {
+    countryName: string;
+    country: string;
+    countries: readonly CountryOption[];
+    onCountryChange: (iso: string) => void;
+    ref?: React.Ref<HTMLInputElement>;
+  }) {
+  return (
+    <FieldChrome id={id} label={label} optional={optional} hint={hint} error={error}>
+      <div className="relative flex gap-2">
+        <CountryCodePicker
+          id={`${id}-country`}
+          name={countryName}
+          value={country}
+          countries={countries}
+          onChange={onCountryChange}
+        />
+        <input
+          id={id}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel-national"
+          className={`${controlBase} min-w-0 flex-1`}
+          aria-invalid={!!error}
+          aria-describedby={describedBy(id, hint, error)}
+          {...rest}
+        />
+      </div>
+    </FieldChrome>
   );
 }

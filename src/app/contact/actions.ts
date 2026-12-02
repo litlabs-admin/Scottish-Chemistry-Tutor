@@ -14,6 +14,7 @@ import {
   TEXT_FIELDS,
   FIELD_LABELS,
   validateEnquiry,
+  formatMobileForEmail,
   type EnquiryState,
   type EnquiryValues,
 } from "@/lib/enquiry";
@@ -57,13 +58,17 @@ export async function submitEnquiry(
   }
 
   try {
-    const emailBody = TEXT_FIELDS.filter((field) => values[field]).reduce<Record<string, string>>(
-      (body, field) => {
-        body[FIELD_LABELS[field]] = values[field];
-        return body;
-      },
-      {},
-    );
+    // `mobileCountry` never gets its own line: it's folded into the mobile
+    // number itself (`+44 7700 900123 (United Kingdom)`), and a blank mobile
+    // drops out with the other empty fields, so the dropdown's default never
+    // reaches the inbox on its own.
+    const emailBody = TEXT_FIELDS.filter((field) => field !== "mobileCountry" && values[field]).reduce<
+      Record<string, string>
+    >((body, field) => {
+      body[FIELD_LABELS[field]] =
+        field === "mobile" ? formatMobileForEmail(values.mobileCountry, values.mobile) : values[field];
+      return body;
+    }, {});
 
     const res = await fetch(WEB3FORMS_ENDPOINT, {
       method: "POST",

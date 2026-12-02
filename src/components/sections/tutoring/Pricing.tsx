@@ -1,6 +1,7 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
+import Link from "next/link";
 import { motion } from "motion/react";
 import { Check } from "lucide-react";
 import Container from "@/components/ui/Container";
@@ -11,14 +12,14 @@ import SectionHeading, {
   eyebrowClass,
 } from "@/components/ui/SectionHeading";
 import { reveal } from "@/lib/motion";
-import { tutoringPage } from "@/lib/content";
+import { tutoringPage, routes } from "@/lib/content";
 
 /**
  * Three cards on one row with their inclusion lists aligned beneath them, then
  * the practical terms as a compact panel closing the section.
  *
  * The section used to dead-end: three prices, a two-column list of terms, and
- * nothing to click. A reader who had just decided £45 was acceptable had no
+ * nothing to click. A reader who had just decided the weekly rate was acceptable had no
  * next step. Every card now carries its own CTA, which is the substantive
  * change here — the rest is arrangement.
  *
@@ -64,22 +65,45 @@ const LIST_PLACEMENT = [
   "tab:col-start-3 tab:row-start-2",
 ];
 
-export default function Pricing() {
+/**
+ * Rendered on two pages from one source. On Chemistry Tutoring it's the
+ * `#pricing` section exactly as before. On /pricing the same cards and terms
+ * appear as the booking options, introduced by props, with the link to
+ * /pricing switched off since the reader is already there. The defaults
+ * reproduce the tutoring page, so `<Pricing />` needs no props there.
+ */
+export default function Pricing({
+  id = "pricing",
+  eyebrow = "Pricing",
+  heading = (
+    <>
+      Straightforward <Highlight>pricing</Highlight>.
+    </>
+  ),
+  subtitle = tutoringPage.pricing.subtitle,
+  showPricingPageLink = true,
+}: {
+  id?: string;
+  eyebrow?: string;
+  heading?: ReactNode;
+  subtitle?: string;
+  showPricingPageLink?: boolean;
+}) {
   const { pricing } = tutoringPage;
 
   return (
-    <section id="pricing" className="scroll-mt-24 py-16 tab:py-20 desk:py-[110px]">
+    <section id={id} className="scroll-mt-24 py-16 tab:py-20 desk:py-[110px]">
       <Container>
         <motion.div
           {...reveal()}
           className="mx-auto mb-10 flex max-w-[680px] flex-col items-center gap-4 text-center tab:mb-14"
         >
-          <Eyebrow>Pricing</Eyebrow>
+          <Eyebrow>{eyebrow}</Eyebrow>
           <SectionHeading align="center" size="md">
-            Straightforward <Highlight>pricing</Highlight>.
+            {heading}
           </SectionHeading>
           <p className="font-body text-[17px] leading-[1.6] font-medium text-[var(--color-ink-muted)] tab:text-[18px]">
-            {pricing.subtitle}
+            {subtitle}
           </p>
         </motion.div>
 
@@ -128,7 +152,7 @@ export default function Pricing() {
 
                 {/* `mt-auto` pins the price and CTA to the card floor. The
                     `min-h` is what actually lines the three prices up: without
-                    it the row is only as tall as its own text, so the £45 card
+                    it the row is only as tall as its own text, so the weekly card
                     and the wordier "By arrangement" card sat on different
                     baselines. Reserving the tallest line box makes the number
                     the fixed point instead. */}
@@ -241,6 +265,17 @@ export default function Pricing() {
             ))}
           </dl>
         </motion.div>
+
+        {showPricingPageLink && (
+          <motion.p {...reveal(0.1)} className="mt-6 text-center">
+            <Link
+              href={routes.pricing}
+              className="font-body text-[15px] font-semibold text-[var(--color-brand)] underline decoration-[var(--color-border)] underline-offset-4 transition-colors hover:decoration-[var(--color-brand)]"
+            >
+              Full pricing details →
+            </Link>
+          </motion.p>
+        )}
       </Container>
     </section>
   );
